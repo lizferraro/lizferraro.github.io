@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Liz Ferraro — Tech Portfolio</title>
+<title>Liz Ferraro · Tech Portfolio</title>
 <meta name="description" content="Cybersecurity labs, code, and electronics builds by Liz Ferraro, documented as I learn.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lizferraro.com/">
-<meta property="og:title" content="Liz Ferraro — Tech Portfolio">
+<meta property="og:title" content="Liz Ferraro · Tech Portfolio">
 <meta property="og:description" content="Cybersecurity labs, code, and electronics builds, documented as I learn.">
 <meta property="og:image" content="https://lizferraro.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
 <style>
   :root{
     --bg:#0e1319; --card:#151c25; --line:#273240; --ink:#e7edf3;
-    --muted:#93a2b4; --chip:#1b232e; --accent:#3a9c90;
+    --muted:#93a2b4; --chip:#1b232e; --accent:#6DB47C;
     --proj:#FF9C5B; --cyber:#5E95D6; --code:#6DB47C; --el:#FF9C5B; --cert:#8C2F28; --certink:#CF6A54; --job:#D95B43; --skill:#C2955E;
   }
   *{box-sizing:border-box;}
@@ -62,13 +62,19 @@
   .skillbanner button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;
     font-size:12px;padding:3px 11px;cursor:pointer;}
   .skillbanner button:hover{color:var(--ink);}
-  section.domain{padding:20px 0 6px;}
+  section.domain,section.featured{margin:34px 0 0;padding:24px 26px 28px;border-radius:18px;
+    background:color-mix(in srgb,var(--dc) 6%,#10161d);
+    border:1px solid color-mix(in srgb,var(--dc) 28%,var(--line));
+    border-top:4px solid var(--dc);}
+  section.featured{--dc:#c9d4df;margin-top:30px;}
+  @media(max-width:600px){ section.domain,section.featured{padding:18px 14px 22px;border-radius:14px;} }
   .domain-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;}
-  .domain-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:10px;}
-  .domain-head h2:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--dc);}
+  .domain-head h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:12px;}
+  .domain-head h2:before{content:"";width:13px;height:13px;border-radius:4px;background:var(--dc);}
+  .domain-head .count{font-size:14px;}
+  @media(max-width:600px){ .domain-head h2{font-size:23px;} }
   .domain-head{border-bottom-color:color-mix(in srgb,var(--dc) 45%,var(--line));}
   /* Featured */
-  .featured{padding:26px 0 4px;}
   .featured .label{font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
   .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
   .fcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;
@@ -150,8 +156,8 @@
 
 <!-- ============ EDIT: headline + intro ============ -->
 <div class="hero">
-  <h1>Building across <em>security, code, and electronics</em> — one project at a time.</h1>
-  <p>I'm Liz Ferraro, a Tampa-based tinkerer teaching myself into tech. I like building things and taking them apart to see how they work — cybersecurity labs, small apps and games, and hands-on electronics and maker projects. This is where I track what I'm learning and building, each project documented as a write-up. Tap a skill on any card to see everything it connects to.</p>
+  <h1>Learning <em>security, code, and electronics</em> by building things.</h1>
+  <p>I'm Liz Ferraro, and I'm teaching myself tech from Tampa. I like building things and taking them apart to see how they work, from cybersecurity labs to small apps and games to electronics projects. This is where I track what I'm learning, with a write-up for each project as I finish it. Tap a skill on any card to see everything that uses it.</p>
 </div>
 
 <section class="featured" id="featured"></section>
@@ -186,71 +192,70 @@
       <p>What makes this more than a website is the parts that are easy to get wrong: a licensed data integration that has to stay inside its contract, a security model for public and private data, a content pipeline that uses AI without sounding like it, and the search-engine work that decides whether any of it gets found. I owned each of those decisions. The AI wrote most of the code; I set the requirements, made the judgment calls, and verified the result.</p>
 
       <h2>Built by directing AI tools</h2>
-      <p>I built both sites with Claude Code, an AI coding tool that reads and writes files and runs commands while I direct it. The honest division of labor is this: the AI did the typing, and I did the thinking. I set the requirements, chose the architecture, made the calls the AI couldn't make for me, and checked its work before it shipped.</p>
+      <p>I built both sites with Claude Code, an AI coding tool that reads and writes files and runs commands while I direct it. The AI wrote most of the code. I set the requirements, chose the architecture, made the calls it couldn't make for me, and checked its work before anything shipped.</p>
       <p>Two habits made that work at the scale of a real application:</p>
       <ul>
         <li><strong>The codebase documents its own decisions.</strong> Each repo carries a set of living documents: a project status file, a security file, a licensing-rules file, and a "learning plan" that records every trap we hit and what caused it. The rule is simple: when something costs more than an hour to figure out, it gets written down so the next session doesn't pay for it twice. This is what let me pick the work back up across dozens of sessions without losing the thread.</li>
-        <li><strong>I verified instead of trusting.</strong> The AI is fast and confident, which is exactly why a reviewer matters. The documents are full of cases where I checked a claim and it was wrong: a cost guard that was recording zero, a redirect that looked healthy on the first hop and dead on the last, a timestamp rule I read differently from the first draft and turned out to be right about. Catching those is the job.</li>
+        <li><strong>I verified instead of trusting.</strong> The AI is fast and confident, which is exactly why a reviewer matters. The project notes record several cases where I checked a claim and it was wrong: a cost guard that was recording zero, a redirect that looked healthy on the first hop and broken on the last, and a timestamp rule I read differently from the first draft and turned out to be right about.</li>
       </ul>
-      <p>That is the real skill on display here. Not that an AI can write code, which everyone knows, but that someone without a computer-science degree can scope a real system, hold the AI to a standard, and own the result.</p>
+      <p>The skill this project shows is scoping a real system, holding AI tools to a professional standard, and owning the result, without a computer-science background.</p>
 
       <h2>The MLS data integration</h2>
-      <p>The listings on the site are real, and they come from the MLS through MLS Grid, a licensed feed built on the RESO Web API (the real-estate industry's standard data format). This is the hardest part of the whole build, because the data isn't mine. It's licensed, and the license has teeth: break the rules and the feed gets cut, which means a real estate site with no listings.</p>
-      <p>So I treated the license as a spec. I kept a reference file with the vendor's rules quoted word for word, next to our own reading of each one, so any future change could be tested against the actual wording instead of a memory of it. A few of the rules that shaped the design:</p>
+      <p>The listings on the site are real, and they come from the MLS through MLS Grid, a licensed feed built on the RESO Web API (the real-estate industry's standard data format). This was the hardest part of the build, because the data isn't ours. It's licensed, and breaking the license terms gets the feed cut off, which would leave a real estate site with no listings.</p>
+      <p>So I treated the license as a specification. I kept a reference file with the vendor's rules quoted word for word, next to our own reading of each one, so any future change could be tested against the actual wording instead of a memory of it. A few of the rules that shaped the design:</p>
       <ul>
         <li><strong>Photos can't be shown straight from the feed.</strong> The image links are for downloading only, so every photo is copied once into our own storage and served from there. Each one is tracked by its unique key, downloaded a single time, and removed when the MLS removes it.</li>
         <li><strong>The feed is rate-limited by requests per second, not by volume.</strong> I built a pacing layer and a budget ledger that backs off before hitting the vendor's warning threshold, plus a lock so only one data job touches the feed at a time. The listings refresh on a fifteen-minute cycle.</li>
         <li><strong>What may be displayed is defined by the license, not by what's technically possible.</strong> Sold data, valuations, and per-listing seller consent (some sellers opt out of showing their address or an automated estimate) each have their own rules, which I read against the MLS's own IDX policy rather than assuming.</li>
       </ul>
-      <p>The lesson that stuck: compliance is a design input, not a disclaimer at the bottom of the page. Getting it right is what keeps the data flowing.</p>
+      <p>I treated compliance as part of the design from the start, because the listings on the site depend on it.</p>
 
       <h2>Accounts, sign-in, and payments</h2>
-      <p>The home-search site has real accounts, and the account layer is where a site stops being a brochure and starts being an application.</p>
+      <p>The home-search site has real user accounts, with different access for visitors, signed-in users, agents, and staff.</p>
       <ul>
         <li><strong>Sign-in and roles.</strong> Visitors can browse everything without an account. Signed-in users get saved searches, favorites, and showing requests. Agents get a separate role with CRM access. Staff and admin are their own roles again, each gated so a user only reaches what their role allows.</li>
         <li><strong>Payments through Stripe.</strong> Agents pay a $50-a-month membership, with a one-time setup fee charged only on a first signup and never on a reactivation. That distinction (first-time versus returning) is handled by checking for an existing customer record, and the whole billing flow runs through Stripe's hosted checkout and signed webhooks, so card data never touches our servers.</li>
         <li><strong>A one-way Google Calendar sync.</strong> Agents can connect their Google Calendar so CRM tasks appear on it, using Google's OAuth sign-in so we never see their password.</li>
-        <li><strong>The lead pipeline is built to never lose a lead.</strong> On the rentals site, a lead is saved the moment it's submitted. Everything after that (the text to the owner, the confirmation email) is best-effort and wrapped so that if a notification fails, it's retried in the background and the visitor still sees a successful submission. A dropped email should never look like a dropped lead.</li>
+        <li><strong>The lead pipeline is built to never lose a lead.</strong> On the rentals site, a lead is saved the moment it's submitted. Everything after that (the text to the owner, the confirmation email) is best-effort and wrapped so that if a notification fails, it's retried in the background and the visitor still sees a successful submission. A failed email never means a lost lead.</li>
       </ul>
-      <p>None of this runs through a third-party CRM or an automation service like Zapier. It's our own code against our own database, which is the point: fewer moving parts to trust, and nothing leaking lead data to a vendor.</p>
+      <p>None of this runs through a third-party CRM or an automation service like Zapier. It's our own code against our own database, which keeps the number of outside services small and keeps lead data out of vendors' hands.</p>
 
       <h2>Security and protecting the data</h2>
-      <p>This is the part I care about most, and it's the part most hobby sites skip. A public listing site is an open door by design (anyone can browse), which means every public route has to be safe on the assumption that a stranger is calling it.</p>
+      <p>Security is the part of this project I care about most. Anyone can browse a public listing site, so every public route has to be safe on the assumption that a stranger is calling it.</p>
       <p>The model I built on:</p>
       <ul>
-        <li><strong>The database defends itself, not just the app.</strong> Postgres row-level security plus explicit grants control who can read and write each table, so a bug in the app can't hand out data the database wouldn't. Listing data is public to read and writable only by trusted server code. Anonymous actions, like submitting a lead, go through narrow, locked-down database functions rather than a blanket write permission.</li>
-        <li><strong>The automated jobs are authenticated and fail closed.</strong> Every scheduled job checks a shared secret, and if that secret is ever missing, the job denies the request instead of allowing it. A safety check that fails open isn't a safety check.</li>
-        <li><strong>User input is escaped before it ever lands in an email.</strong> A contact form that drops raw text into an email is a classic injection path into the owner's inbox. I made escaping the rule, not the exception.</li>
+        <li><strong>The database enforces its own access rules.</strong> Postgres row-level security plus explicit grants control who can read and write each table, so a bug in the app can't hand out data the database wouldn't. Listing data is public to read and writable only by trusted server code. Anonymous actions, like submitting a lead, go through narrow, locked-down database functions rather than a blanket write permission.</li>
+        <li><strong>The automated jobs are authenticated and fail closed.</strong> Every scheduled job checks a shared secret, and if that secret is ever missing, the job denies the request instead of allowing it.</li>
+        <li><strong>User input is escaped before it goes into an email.</strong> A contact form that drops raw text into an email is a common way to inject content into the owner's inbox, so every form escapes what visitors type.</li>
         <li><strong>A bot-management layer sits in front</strong> to challenge scrapers and known AI crawlers while letting real search engines through.</li>
       </ul>
-      <p><strong>The audit is the story I'd tell in an interview.</strong> I ran a security review of the site and found an exposure I wasn't looking for: a storage permission, set months earlier, that let the public key list every file in a bucket. I closed it with a database migration, then verified the fix by measurement rather than assumption (confirming the listing endpoint returned nothing while real images still loaded and the server-side jobs still worked). Then I added a daily security-and-usage report that watches storage growth, data-feed spend, and unusual crawl volume, with alert thresholds set in the empty gap between normal traffic and a bulk job, not tuned until they felt right.</p>
-      <p>Finding a hole you weren't hunting for, closing it cleanly, proving the fix, and then building the monitoring so the next one surfaces on its own: that's the loop security work actually runs on.</p>
+      <p><strong>The security review taught me the most.</strong> I ran a security review of the site and found an exposure I wasn't looking for: a storage permission, set months earlier, that let the public key list every file in a bucket. I closed it with a database migration, then verified the fix by measurement rather than assumption (confirming the listing endpoint returned nothing while real images still loaded and the server-side jobs still worked). Then I added a daily security-and-usage report that watches storage growth, data-feed spend, and unusual crawl volume, with alert thresholds set between the levels of normal traffic and a bulk job.</p>
+      <p>Finding a problem, fixing it, confirming the fix, and adding monitoring so the next one shows up on its own is the part of this work I most want to keep doing.</p>
 
       <h2>Writing with AI without sounding like it</h2>
-      <p>Both sites publish articles (neighborhood guides, buyer and landlord explainers, market briefs) and I draft them with AI. The problem is that AI-written copy has a sound, and our whole pitch is that a real team answers the phone. Copy that reads like a machine wrote it quietly contradicts the business.</p>
-      <p>So I built a quality-control tool for exactly this. It's a scanner that checks every published article, page, and email against a growing list of "AI tells," the shapes that give generated text away. The list started small and grows every time I catch a new one by reading. A sample of what it flags:</p>
+      <p>Both sites publish articles (neighborhood guides, buyer and landlord explainers, market briefs) and I draft them with AI. The problem is that AI-written copy has a sound, and our whole pitch is that a real team answers the phone. Copy that reads like a machine wrote it works against that.</p>
+      <p>So I built a quality-control tool for it. It's a scanner that checks every published article, page, and email against a growing list of "AI tells," the shapes that give generated text away. The list started small and grows every time I catch a new one by reading. A sample of what it flags:</p>
       <ul>
         <li>Filler and jargon words (seamless, robust, leverage, delve, and their cousins).</li>
         <li>Titles that claim completeness ("The Complete Guide to") or use the colon-explainer shape ("X: What It Is and How to Y").</li>
         <li>A one-line paragraph under a heading that just restates the heading.</li>
         <li>Formal, uncontracted prose, measured by counting contractions, because a low ratio reads as generated even when nothing else does.</li>
       </ul>
-      <p>The tool runs before an article goes live, not after. But the more important half is what it can't catch. A draft can pass every automated check and still be unpublishable, and those are the ones I catch by reading: a statistic dropped in with no frame a normal reader could use, a sentence written at the expertise level of the research instead of the homeowner reading it, a clever closing line that contradicts the article's own argument. The scanner handles the patterns. Judgment handles the rest, and I keep a written record of each miss so the judgment compounds instead of resetting.</p>
-      <p>This is the clearest example of the thing employers say they want: using AI to move fast, and being the one who catches what it gets wrong.</p>
-
-      <h2>Getting found: SEO and answer engines</h2>
-      <p>A site nobody finds is a hobby. Search visibility was a first-class requirement, and it drove both the architecture and the content.</p>
+      <p>The tool runs before an article goes live. It can't catch everything, though. A draft can pass every automated check and still be unpublishable, and those are the ones I catch by reading: a statistic dropped in with no frame a normal reader could use, a sentence written at the expertise level of the research instead of the homeowner reading it, a clever closing line that contradicts the article's own argument. I keep a written record of each miss so the next review starts from what I've already learned.</p>
+      
+      <h2>Search and AI answer engines</h2>
+      <p>Search visibility was a requirement from the start, and it shaped both the architecture and the content.</p>
       <p>On the technical side:</p>
       <ul>
         <li><strong>Only one copy of the site is allowed to be indexed.</strong> Each project serves the same code on a live domain and a staging host, so I gate indexing by hostname. The real domain is indexable; the staging host returns "do not index" on every request. Without that, two identical sites compete with each other in search and both lose.</li>
-        <li><strong>The old URLs were redirected, and verified by where they actually land.</strong> The rentals site replaced an older platform, and every old address maps to its new home. A redirect that returns a healthy status on the first hop but a dead page at the end is worse than none, because the search engine follows it, finds nothing, and drops the page's ranking. I swept the full chain to the final destination and caught four that looked fine on the first hop and were broken at the end.</li>
+        <li><strong>The old URLs were redirected, and verified by where they actually land.</strong> The rentals site replaced an older platform, and every old address maps to its new home. A redirect that looks healthy on the first hop but ends at a missing page can cost that page its search ranking. I swept the full chain to the final destination and caught four that looked fine on the first hop and were broken at the end.</li>
         <li><strong>Canonical links, sitemaps, and structured metadata</strong> are generated from one source of truth, so the address in an email, the canonical tag, and the social preview can't drift apart.</li>
       </ul>
-      <p>On content, the strongest play is the local one. I built a page per neighborhood we serve, and which areas earn a page is decided by Census data (renter share and rental counts) rather than by guesswork, so the effort goes where the demand is. Each page is written to answer the specific questions a buyer or an owner in that area actually types.</p>
-      <p>That last point matters more each year, because the "search engine" is increasingly an AI assistant that reads a page and answers in its own words. Writing in plain, direct language that states facts a model can lift cleanly, defining terms the first time they appear, and keeping the structure obvious is the same work that makes a page rank and makes it quotable by an AI answer. The content rules I built the site on were, without my planning it that way, answer-engine optimization.</p>
+      <p>For content, I focused on local pages. I built a page per neighborhood we serve, and which areas earn a page is decided by Census data (renter share and rental counts) rather than by guesswork, so the effort goes where the demand is. Each page is written to answer the specific questions a buyer or an owner in that area actually types.</p>
+      <p>More people now get answers from AI assistants that read a page and summarize it. Plain, direct writing that states facts clearly, defines terms the first time they appear, and keeps the structure obvious helps a page rank in search and helps an AI assistant quote it accurately.</p>
 
       <h2>What this demonstrates</h2>
-      <p>Two live production sites, built and run by one person without a computer-science degree, carrying real traffic and real money. Pulled apart, the build touches:</p>
+      <p>Two live production sites, built and run by one person, with real traffic and real payments. The work covered:</p>
       <ul>
         <li><strong>Full-stack web development</strong> with a modern framework and a Postgres database.</li>
         <li><strong>Database security</strong>, row-level security and grants, built in rather than bolted on.</li>
@@ -261,8 +266,65 @@
         <li><strong>An AI content pipeline</strong> with a quality-control tool I built to catch the machine's tells.</li>
       </ul>
       <p>The outcome is concrete: one system built around how we actually work, in place of a patchwork of subscriptions that each did part of the job.</p>
-      <p>But the skill underneath all of it is the one that will matter most going forward. I can take a real, messy requirement, direct AI tools to build it, hold them to a professional standard, and own the parts that need judgment: the security model, the license, the words on the page. The AI is the fastest junior developer in the world and the least trustworthy one. Knowing which is which, and checking its work, is the job. That's as true of a security analyst reviewing an AI-suggested fix as it is of a founder shipping a website, which is why this project points at both.</p>
+      <p>Across all of it, my role was to turn a real business need into a working system: directing AI tools, reviewing what they produced, and owning the decisions that needed judgment, like the security model, the license terms, and the words on the page. Reviewing AI-generated work carefully is the same habit a security analyst needs when evaluating a suggested fix, which is why this project connects to where I'm headed.</p>
       <p class="cs-note">A note on what's in and out of this write-up: it describes the parts of the security model that are in place and the issues already resolved. It does not publish a live map of the site's current internals, by design.</p>
+    </article>
+  </div>
+</div>
+
+<!-- ============ WRITE-UP MODAL — opened by the "This portfolio site" card ============ -->
+<div class="cs-modal" id="cs-portfolio-site" tabindex="-1" aria-hidden="true">
+  <div class="cs-dialog" role="dialog" aria-modal="true" aria-label="Write-up: building lizferraro.com">
+    <button class="cs-close" aria-label="Close write-up">×</button>
+    <article class="cs">
+      <h1>Building lizferraro.com</h1>
+      <div class="cs-by">December 20, 2026 · Liz Ferraro</div>
+      <p class="cs-sub">How I built and launched this site, what each piece does, and what I learned setting it up.</p>
+
+      <h2>Summary</h2>
+      <p>This site is my portfolio, one place to track the cybersecurity labs, software, and electronics projects I'm working on, with a write-up for each one as I finish it. I built it with AI tools and launched it myself on free hosting, connected to my own domain.</p>
+      <p>I worked with AI the way I'd work with an experienced colleague. It drafted code and walked me through each step, and I asked questions until I understood what a change did and why before I made it. I made the changes myself wherever I could, and every decision about what went on the site was mine.</p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li><strong>One self-contained page.</strong> The whole site is a single HTML file with its own styling and JavaScript, so there's nothing to install and no separate files to keep in sync.</li>
+        <li><strong>Project cards built from a short data list.</strong> Each project is one line of data with a status of planned, in progress, or complete. The page builds the cards from that list, so updating the site usually means changing a word in one line.</li>
+        <li><strong>Filters and skill links.</strong> Visitors can filter by status, and tapping a skill like DNS or Linux shows every project that uses it.</li>
+        <li><strong>Write-ups that open in place.</strong> Longer write-ups like this one open in a scrollable window over the page. Each has its own link, like lizferraro.com/#portfolio-site, so I can send someone straight to it, and the browser's back button closes it.</li>
+        <li><strong>Link previews.</strong> I added preview tags and a custom image so the link displays properly when it's shared on LinkedIn or in a message.</li>
+      </ul>
+
+      <h2>Hosting and the domain</h2>
+      <p>The site runs on GitHub Pages, which publishes the files in a GitHub repository as a website at no cost. Every change I make is a commit, a saved snapshot with a short note, so I have a full history and can undo anything.</p>
+      <p>Connecting my own domain was the most hands-on part, and the most relevant to where I'm headed, since DNS comes up constantly in security work.</p>
+      <ul>
+        <li>I pointed the bare domain at GitHub with four A records, one for each of GitHub's servers so the site stays up if one goes down, and pointed the www address there with a CNAME record.</li>
+        <li>Before adding them, I removed the old records that would have conflicted. When I found a record I didn't recognize, I checked what it was before touching it. It turned out to be Google's proof that I own the domain, so I kept it.</li>
+        <li>I moved the site from an older domain to lizferraro.com and confirmed the change with dig, a command-line tool that asks DNS servers what a name points to.</li>
+        <li>Once GitHub verified the domain, I turned on HTTPS, which encrypts the connection between visitors and the site.</li>
+      </ul>
+      <p>Along the way I learned how TTL (time to live) controls how long other computers cache a DNS answer, why a DNS change can take hours to reach everyone, and why my own browser kept showing an old copy of the page after an update.</p>
+
+      <h2>Security decisions</h2>
+      <p>Even a simple personal site involves a few security choices, and I wanted to make them deliberately.</p>
+      <ul>
+        <li><strong>Contact form or email link.</strong> I considered a contact form so my email address wouldn't appear on the page. A static site can't process a form on its own, though, so every message would have gone through an outside service, with a CAPTCHA added to stop spam bots. That meant more third parties and more to maintain, to solve a problem my email provider already handles well.</li>
+        <li><strong>What I did instead.</strong> The email link is assembled by the browser when the page loads, so the address doesn't appear in the page's code, where spam scrapers look for it. It also uses a tagged address that my inbox files under its own label, so if it starts getting spam, I'll know where the address leaked.</li>
+        <li><strong>Nothing private in a public repository.</strong> GitHub Pages requires a public repository on a free account, so anything I put in it is visible to anyone. Nothing private goes there.</li>
+      </ul>
+      <p>The habit I want to carry forward from this is weighing what a change actually protects against the new pieces it adds.</p>
+
+      <h2>How I worked with AI</h2>
+      <p>AI tools did a lot of the work on this site, and I'm open about that. Using them well is a skill I'm building on purpose, and I used them as much to learn as to build:</p>
+      <ul>
+        <li>I asked for an explanation of each command and setting before using it, down to what each part of a command stands for.</li>
+        <li>I questioned suggestions that didn't fit and pushed back when something didn't match what I was seeing.</li>
+        <li>I made edits myself in GitHub where I could, so I can maintain the site on my own.</li>
+        <li>I checked results directly by looking at the live site, confirming DNS from the command line, and reading the code that changed.</li>
+      </ul>
+
+      <h2>What's next</h2>
+      <p>The site will grow with my lab work. Each project moves from planned to in progress to complete, and gets a write-up when it's done. The first lab write-ups will cover my home lab setup and a Pi-hole DNS filter.</p>
     </article>
   </div>
 </div>
@@ -308,50 +370,50 @@ const LANGS=[
   {id:"cpp",domain:"code",label:"C++",status:"planned"},{id:"bash",domain:"code",label:"Bash",status:"progress"},
   {id:"js",domain:"code",label:"JavaScript",status:"planned"}];
 const PROJECTS=[
-  {id:"p11",domain:"cyber",label:"Linux license",status:"planned",conn:["cy-found","linux"],summary:"A documented tour of the Linux command line, ending in a cheat sheet you author."},
-  {id:"p12",domain:"cyber",label:"Lab setup",status:"progress",conn:["cy-found","linux"],summary:"Kali plus a target VM on a host-only network with snapshots. Your reusable lab."},
-  {id:"p13",domain:"cyber",label:"Networking ground-up",status:"planned",conn:["cy-found","netbasics"],summary:"Diagram your network and map the OSI layers to traffic you capture."},
+  {id:"p11",domain:"cyber",label:"Linux license",status:"planned",conn:["cy-found","linux"],summary:"A documented tour of the Linux command line, ending in a cheat sheet I write myself."},
+  {id:"p12",domain:"cyber",label:"Lab setup",status:"progress",conn:["cy-found","linux"],summary:"Kali and a target VM on an isolated host-only network, with snapshots so I can reset and reuse it."},
+  {id:"p13",domain:"cyber",label:"Networking ground-up",status:"planned",conn:["cy-found","netbasics"],summary:"Diagram my home network and map the OSI layers to traffic I capture."},
   {id:"p14",domain:"cyber",label:"First Python tool",status:"planned",conn:["cy-found","python","netbasics"],summary:"Write a port scanner and a log parser from scratch: sockets, loops, file I/O."},
   {id:"p21",domain:"cyber",label:"Wireshark fluency",status:"planned",conn:["cy-net","wireshark"],summary:"Dissect a DNS lookup, a TCP handshake, and an HTTPS session; see what encryption hides."},
-  {id:"p22",domain:"cyber",label:"Home Wi-Fi survey",status:"planned",conn:["cy-net","wifi"],summary:"Put the Alfa adapter in monitor mode and map the networks around your house."},
-  {id:"p23",domain:"cyber",label:"Nmap your network",status:"planned",conn:["cy-net","nmap"],summary:"Discover and fingerprint every device on your LAN, including the one you forgot."},
-  {id:"p24",domain:"cyber",label:"Router hardening",status:"planned",conn:["cy-net","seg","wifi"],summary:"Segment IoT, fix weak settings, document before and after. A strong blue-team piece."},
-  {id:"p25",domain:"cyber",label:"Neighborhood Wi-Fi map",status:"planned",conn:["cy-net","wifi","data"],summary:"War-drive your area, logging access-point beacons with GPS, and map them. Passive and legal."},
+  {id:"p22",domain:"cyber",label:"Home Wi-Fi survey",status:"planned",conn:["cy-net","wifi"],summary:"Use a Wi-Fi adapter in monitor mode to map the wireless networks around my house."},
+  {id:"p23",domain:"cyber",label:"Nmap your network",status:"planned",conn:["cy-net","nmap"],summary:"Find and identify every device on my home network, including the ones I forgot about."},
+  {id:"p24",domain:"cyber",label:"Router hardening",status:"planned",conn:["cy-net","seg","wifi"],summary:"Separate smart-home devices, fix weak settings, and document the router before and after."},
+  {id:"p25",domain:"cyber",label:"Neighborhood Wi-Fi map",status:"planned",conn:["cy-net","wifi","data"],summary:"Log Wi-Fi access-point beacons with GPS while driving around my area, then map them. Listening only."},
   {id:"p31",domain:"cyber",label:"First signals",status:"planned",conn:["cy-radio","sdr"],summary:"Install the SDR toolchain, tune FM, then decode something digital."},
-  {id:"p32",domain:"cyber",label:"ADS-B tracker",status:"planned",conn:["cy-radio","sdr","python","data"],summary:"A Pi station logging every aircraft over your flight path. A standout portfolio piece."},
+  {id:"p32",domain:"cyber",label:"ADS-B tracker",status:"planned",conn:["cy-radio","sdr","python","data"],summary:"A Raspberry Pi station that logs the aircraft passing over my part of Tampa."},
   {id:"p33",domain:"cyber",label:"AIS ship tracker",status:"planned",conn:["cy-radio","sdr","data"],summary:"Same station, now logging Port of Tampa cruise and cargo traffic over time."},
-  {id:"p34",domain:"cyber",label:"Signals analysis",status:"planned",conn:["cy-radio","data","python"],summary:"Analyze weeks of your own ADS-B/AIS logs in Python. Shows the analyst mindset."},
+  {id:"p34",domain:"cyber",label:"Signals analysis",status:"planned",conn:["cy-radio","data","python"],summary:"Analyze weeks of my own ADS-B and AIS logs in Python to find patterns."},
   {id:"p41",domain:"cyber",label:"Pi-hole, properly",status:"progress",conn:["cy-def","dns","logging"],summary:"Finish the Pi-hole, then read its query logs to learn what 'normal' looks like."},
   {id:"p42",domain:"cyber",label:"Segmentation",status:"planned",conn:["cy-def","seg"],summary:"Put IoT and lab gear on separate networks and document the trust boundaries."},
   {id:"p43",domain:"cyber",label:"Central logging",status:"planned",conn:["cy-def","logging"],summary:"Stand up a log collector on a Pi; pull in router, Pi-hole, and host logs."},
-  {id:"p44",domain:"cyber",label:"Detection rules",status:"planned",conn:["cy-def","detect","logging"],summary:"Write alerts for a new device, bad DNS, or an internal port scan. Tuning out noise."},
-  {id:"p51",domain:"cyber",label:"Phishing triage",status:"planned",conn:["cy-blue","ir","mitre"],summary:"Triage a fake payment-portal email, escalate, communicate. SPF/DKIM/DMARC."},
+  {id:"p44",domain:"cyber",label:"Detection rules",status:"planned",conn:["cy-def","detect","logging"],summary:"Write alerts for a new device, suspicious DNS, or an internal port scan, then tune them to cut false alarms."},
+  {id:"p51",domain:"cyber",label:"Phishing triage",status:"planned",conn:["cy-blue","ir","mitre"],summary:"Work through a simulated phishing email: check SPF, DKIM, and DMARC, escalate it, and write up the response."},
   {id:"p52",domain:"cyber",label:"Log investigation",status:"planned",conn:["cy-blue","logging","mitre"],summary:"Reconstruct a brute-force success from auth logs; trace an admin account through Windows events."},
-  {id:"p53",domain:"cyber",label:"Network forensics",status:"planned",conn:["cy-blue","wireshark","detect"],summary:"Find a workstation calling home every 60 seconds. Packet analysis, C2 detection."},
-  {id:"p54",domain:"cyber",label:"Incident response",status:"planned",conn:["cy-blue","ir"],summary:"Containment, evidence preservation, and the leadership communication IR demands."},
-  {id:"p55",domain:"cyber",label:"Threat-intel brief",status:"planned",conn:["cy-blue","intel","mitre"],summary:"Tie indicators to a fictional group and brief a decision-maker. Your niche."},
+  {id:"p53",domain:"cyber",label:"Network forensics",status:"planned",conn:["cy-blue","wireshark","detect"],summary:"Use packet analysis to find a workstation that checks in with an outside server every 60 seconds."},
+  {id:"p54",domain:"cyber",label:"Incident response",status:"planned",conn:["cy-blue","ir"],summary:"Practice containment, evidence handling, and the updates leadership needs during an incident."},
+  {id:"p55",domain:"cyber",label:"Threat-intel brief",status:"planned",conn:["cy-blue","intel","mitre"],summary:"Connect indicators to a fictional threat group and write a brief for a decision-maker."},
   {id:"p61",domain:"cyber",label:"Wi-Fi frame weakness",status:"planned",conn:["cy-off","attack","wifi"],summary:"Demonstrate unauthenticated management frames on your own router; explain the WPA3 fix."},
   {id:"p62",domain:"cyber",label:"Evil-twin concept",status:"planned",conn:["cy-off","attack","wifi"],summary:"Show how evil-twin phishing works on owned gear, and how to detect and resist it."},
   {id:"p63",domain:"cyber",label:"Vulnerable web app",status:"planned",conn:["cy-off","attack","detect"],summary:"Run a deliberately vulnerable lab app; see flaws in logs, then detect and patch."},
-  {id:"p64",domain:"cyber",label:"USB HID concept",status:"planned",conn:["cy-off","attack"],summary:"Demonstrate a device impersonating a keyboard; then the controls that stop it."},
-  {id:"p65",domain:"cyber",label:"Purple-team loop",status:"planned",conn:["cy-off","purple","detect"],summary:"Attack a vulnerable app, catch it with your own rule, patch, prove the fix held."},
+  {id:"p64",domain:"cyber",label:"USB HID concept",status:"planned",conn:["cy-off","attack"],summary:"Demonstrate how a device can pose as a keyboard, and the controls that stop it."},
+  {id:"p65",domain:"cyber",label:"Purple-team loop",status:"planned",conn:["cy-off","purple","detect"],summary:"Attack a vulnerable app, catch it with my own detection rule, patch it, and confirm the fix holds."},
   {id:"cap1",domain:"cyber",label:"★ Tampa Signals",status:"planned",conn:["cy-radio","sdr","data","python"],summary:"CAPSTONE. A permanent ADS-B + AIS station with a month of data and a written analysis."},
-  {id:"cap2",domain:"cyber",label:"★ Home SOC",status:"planned",conn:["cy-blue","logging","detect","ir"],summary:"CAPSTONE. Your whole network instrumented, with a documented investigation your rules caught."},
+  {id:"cap2",domain:"cyber",label:"★ Home SOC",status:"planned",conn:["cy-blue","logging","detect","ir"],summary:"CAPSTONE. My whole home network instrumented, with a written investigation of something my rules caught."},
   {id:"cap3",domain:"cyber",label:"★ Purple range",status:"planned",conn:["cy-off","purple","attack","detect"],summary:"CAPSTONE. An isolated range: attack a VM, detect with your own rules, patch, prove the fix."},
   {id:"realestate",domain:"code",label:"Real-estate platform",status:"done",modal:"real-estate",conn:["co-apps","js"],summary:"Two live sites (goldpalmhomes.com, tampabayrentals.com) built by directing AI tools: live MLS data, accounts, Stripe payments, a database security model, and SEO. Built to work the way we do, instead of a patchwork of SaaS tools.",featured:true,blurb:"Two live real-estate websites I designed and shipped by directing AI coding tools: live MLS listings, accounts and payments, a database security model, and search visibility. Built because no off-the-shelf software worked the way we run the business."},
-  {id:"portfoliosite",domain:"code",label:"This portfolio site",status:"progress",conn:["co-apps","js"],summary:"A self-updating portfolio — HTML, CSS, and JavaScript."},
-  {id:"swgame",domain:"code",label:"StopWatch game",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A little game coded in C++ for the M5Stack StopWatch. Embedded programming, not hardware building."},
+  {id:"portfoliosite",domain:"code",label:"This portfolio site",status:"done",modal:"portfolio-site",modalLabel:"Read write-up →",featured:true,conn:["co-apps","js","dns"],summary:"A single-page site I built with AI tools and launched myself on GitHub Pages, with my own domain, DNS, and HTTPS.",blurb:"How I built and launched this site: a data-driven single page, GitHub Pages hosting, my own domain and DNS records, HTTPS, and the small security decisions along the way. Built with AI tools, with every step explained before I made it."},
+  {id:"swgame",domain:"code",label:"StopWatch game",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A small game written in C++ for the M5Stack StopWatch."},
   {id:"focuspet",domain:"code",label:"Focus Pet",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A focus-timer virtual pet programmed onto the M5Stack StopWatch."},
-  {id:"craftingtable",domain:"el",label:"Crafting table kit",status:"planned",conn:["el-build","solder"],summary:"A hands-on electronics kit build to do with the kids — assembling and wiring the components."},
-  {id:"arduinostart",domain:"el",label:"Arduino starters",status:"planned",conn:["el-arduino","breadboard","circuits","cpp"],summary:"Working through a set of Arduino projects — breadboarding, circuits, and sensors, programmed in C++."},
-  {id:"sdrstation",domain:"el",label:"SDR receiver build",status:"planned",conn:["el-build","sdr"],summary:"Assembling the physical SDR receiver — antenna, dongle, and Pi — that feeds the signals projects."},
-  {id:"hexapod",domain:"el",label:"Hexapod robot",status:"planned",conn:["el-robotics","elsensors","cpp"],summary:"Assembling a six-legged robot kit — wiring servos and sensors — and programming its movement."}];
+  {id:"craftingtable",domain:"el",label:"Crafting table kit",status:"planned",conn:["el-build","solder"],summary:"An electronics kit I'm building with my kids, assembling and wiring the components."},
+  {id:"arduinostart",domain:"el",label:"Arduino starters",status:"planned",conn:["el-arduino","breadboard","circuits","cpp"],summary:"A set of Arduino projects covering breadboarding, circuits, and sensors, programmed in C++."},
+  {id:"sdrstation",domain:"el",label:"SDR receiver build",status:"planned",conn:["el-build","sdr"],summary:"Assembling the receiver hardware (antenna, USB radio, and Raspberry Pi) that feeds the signals projects."},
+  {id:"hexapod",domain:"el",label:"Hexapod robot",status:"planned",conn:["el-robotics","elsensors","cpp"],summary:"Assembling a six-legged robot kit, wiring its servos and sensors, and programming how it moves."}];
 const CERTS=[
-  {id:"netplus",domain:"cyber",label:"CompTIA Network+",status:"planned",conn:["cy-net","netbasics"],summary:"Validates the networking foundation behind the early phases. A common first cert."},
+  {id:"netplus",domain:"cyber",label:"CompTIA Network+",status:"planned",conn:["cy-net","netbasics"],summary:"Validates the networking basics behind the early lab phases."},
   {id:"secplus",domain:"cyber",label:"CompTIA Security+",status:"planned",conn:["cy-blue","cy-def","detect"],summary:"The baseline security certification most entry-level roles look for."},
-  {id:"pnpt",domain:"cyber",label:"PNPT",status:"planned",conn:["cy-off","purple"],summary:"A hands-on penetration-testing certification — the target for the offensive track, later."}];
+  {id:"pnpt",domain:"cyber",label:"PNPT",status:"planned",conn:["cy-off","purple"],summary:"A hands-on penetration-testing certification and a longer-term goal."}];
 const JOBS=[
-  {id:"exp1",domain:"cyber",label:"First security role",status:"planned",conn:["cy-blue","detect"],summary:"Placeholder for your first paid security role or internship. Update when you land it."}];
+  {id:"exp1",domain:"cyber",label:"First security role",status:"planned",conn:["cy-blue","detect"],summary:"The next step: a first role in security."}];
 
 /* ============================================================
    RENDER + cross-linking
@@ -376,12 +438,12 @@ function allItems(dom){
 const connSkills=it=>(it.conn||[]).filter(id=>skillMap[id]);
 const connArea=it=>(it.conn||[]).map(id=>areaMap[id]).find(Boolean);
 
-let status="progress", activeSkill=null;
+let status="all", activeSkill=null;
 
 function card(it){
   const m=TYPE[it.t], d=DOMAINS[it.domain], title=it.label.replace("★ ","");
   const area=connArea(it);
-  const gh=it.modal?`<a class="gh cs-open" href="#${it.modal}" data-modal="${it.modal}">Read case study →</a>`
+  const gh=it.modal?`<a class="gh cs-open" href="#${it.modal}" data-modal="${it.modal}">${it.modalLabel||"Read case study →"}</a>`
     :it.github?`<a class="gh" href="${it.github}" target="_blank">GitHub</a>`:`<span class="soon">Write-up coming</span>`;
   const li=it.linkedin?`<a class="li" href="${it.linkedin}" target="_blank">LinkedIn</a>`:"";
   const chips=connSkills(it).map(id=>`<span class="chip${id===activeSkill?' on':''}" data-skill="${id}">${skillMap[id]}</span>`).join("");
@@ -398,9 +460,9 @@ function renderFeatured(){
   const el=document.getElementById("featured");
   const items=[...PROJECTS,...CERTS,...JOBS].filter(i=>i.featured);
   if(!items.length){el.style.display="none";return;}
-  el.innerHTML=`<div class="label">Featured</div><div class="fgrid">`+items.map(it=>{
+  el.innerHTML=`<div class="domain-head"><h2>Featured</h2></div><div class="fgrid">`+items.map(it=>{
     const d=DOMAINS[it.domain], title=it.label.replace("★ ","");
-    const btn=it.modal?`<a class="gh" href="#${it.modal}" data-modal="${it.modal}">Read case study →</a>`
+    const btn=it.modal?`<a class="gh" href="#${it.modal}" data-modal="${it.modal}">${it.modalLabel||"Read case study →"}</a>`
       :it.github?`<a class="gh" href="${it.github}" target="_blank">See the write-up →</a>`:"";
     return `<article class="fcard" style="--c:${d.c};--ct:${d.t}">
       <div class="meta"><span class="type">${d.label}</span><span class="pill ${it.status}">${statusLabel[it.status]}</span></div>
@@ -441,7 +503,7 @@ function setSkill(id){activeSkill=(id===activeSkill)?null:id;window.scrollTo({to
 
 const chips=[["all","All"],["progress","In progress"],["done","Complete"],["planned","Planned"]];
 const fbar=document.getElementById("statusfilters");
-chips.forEach(([k,lab])=>{const b=document.createElement("button");b.textContent=lab;if(k==="progress")b.classList.add("on");
+chips.forEach(([k,lab])=>{const b=document.createElement("button");b.textContent=lab;if(k==="all")b.classList.add("on");
   b.onclick=()=>{status=k;[...fbar.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");render();};
   fbar.appendChild(b);});
 render();
