@@ -177,7 +177,6 @@ const PROJECTS=[
   {id:"cap1",domain:"cyber",label:"★ Tampa Signals",status:"planned",conn:["cy-radio","sdr","data","python"],summary:"CAPSTONE. A permanent ADS-B + AIS station with a month of data and a written analysis."},
   {id:"cap2",domain:"cyber",label:"★ Home SOC",status:"planned",conn:["cy-blue","logging","detect","ir"],summary:"CAPSTONE. Your whole network instrumented, with a documented investigation your rules caught."},
   {id:"cap3",domain:"cyber",label:"★ Purple range",status:"planned",conn:["cy-off","purple","attack","detect"],summary:"CAPSTONE. An isolated range: attack a VM, detect with your own rules, patch, prove the fix."},
-  {id:"voicejournal",domain:"code",label:"Voice journal app",status:"progress",conn:["co-apps","python"],summary:"A voice-based journaling/note-taking app — your first planned product, built in Claude Code."},
   {id:"portfoliosite",domain:"code",label:"This portfolio site",status:"progress",conn:["co-apps","js"],summary:"A self-updating portfolio — HTML, CSS, and JavaScript."},
   {id:"swgame",domain:"code",label:"StopWatch game",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A little game coded in C++ for the M5Stack StopWatch. Embedded programming, not hardware building."},
   {id:"focuspet",domain:"code",label:"Focus Pet",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A focus-timer virtual pet programmed onto the M5Stack StopWatch."},
@@ -215,7 +214,7 @@ function allItems(dom){
 const connSkills=it=>(it.conn||[]).filter(id=>skillMap[id]);
 const connArea=it=>(it.conn||[]).map(id=>areaMap[id]).find(Boolean);
 
-let status="all", activeSkill=null;
+let status="progress", activeSkill=null;
 
 function card(it){
   const m=TYPE[it.t], title=it.label.replace("★ ","");
@@ -264,7 +263,7 @@ function setSkill(id){activeSkill=(id===activeSkill)?null:id;window.scrollTo({to
 
 const chips=[["all","All"],["progress","In progress"],["done","Complete"],["planned","Planned"]];
 const fbar=document.getElementById("statusfilters");
-chips.forEach(([k,lab])=>{const b=document.createElement("button");b.textContent=lab;if(k==="all")b.classList.add("on");
+chips.forEach(([k,lab])=>{const b=document.createElement("button");b.textContent=lab;if(k==="progress")b.classList.add("on");
   b.onclick=()=>{status=k;[...fbar.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");render();};
   fbar.appendChild(b);});
 render();
