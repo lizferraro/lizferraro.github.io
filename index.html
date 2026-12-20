@@ -31,7 +31,7 @@
   :root{
     --bg:#0e1319; --card:#151c25; --line:#273240; --ink:#e7edf3;
     --muted:#93a2b4; --chip:#1b232e; --accent:#3a9c90;
-    --proj:#FF9C5B; --cert:#8C2F28; --certink:#CF6A54; --job:#D95B43; --skill:#C2955E;
+    --proj:#FF9C5B; --cyber:#5E95D6; --code:#6DB47C; --el:#FF9C5B; --cert:#8C2F28; --certink:#CF6A54; --job:#D95B43; --skill:#C2955E;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;background:var(--bg);color:var(--ink);
@@ -64,7 +64,22 @@
   .skillbanner button:hover{color:var(--ink);}
   section.domain{padding:20px 0 6px;}
   .domain-head{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;}
-  .domain-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.2px;}
+  .domain-head h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.2px;display:flex;align-items:center;gap:10px;}
+  .domain-head h2:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--dc);}
+  .domain-head{border-bottom-color:color-mix(in srgb,var(--dc) 45%,var(--line));}
+  /* Featured */
+  .featured{padding:26px 0 4px;}
+  .featured .label{font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+  .fcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:14px;
+    padding:20px 22px;display:flex;flex-direction:column;}
+  .fcard .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+  .fcard .type{font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--ct);}
+  .fcard h3{margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.25;}
+  .fcard p{margin:0 0 16px;font-size:14px;line-height:1.6;color:#c6d2de;max-width:640px;}
+  .fcard .links{display:flex;gap:8px;margin-top:auto;}
+  .fcard .links a{font-size:12.5px;font-weight:600;text-decoration:none;padding:7px 14px;border-radius:7px;}
+  .fcard .links a.gh{background:#e7edf3;color:#0e1319;}
   .domain-head .count{font-size:13px;color:var(--muted);}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
   .card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c);
@@ -95,6 +110,29 @@
   footer{color:var(--muted);font-size:12.5px;padding:26px 0 40px;border-top:1px solid var(--line);margin-top:30px;}
   .empty{color:var(--muted);font-size:13px;padding:8px 0;}
   @media(max-width:600px){ .hero h1{font-size:24px;} .controls{position:static;} }
+
+  /* ===== Case study modal ===== */
+  .cs-modal{position:fixed;inset:0;z-index:50;display:none;overflow-y:auto;
+    background:rgba(6,9,13,.80);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:28px 16px;}
+  .cs-modal.open{display:block;}
+  .cs-dialog{position:relative;max-width:760px;margin:0 auto;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;padding:42px 44px 48px;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+  .cs-close{position:absolute;top:14px;right:16px;width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);background:var(--chip);color:var(--muted);font-size:20px;line-height:1;cursor:pointer;transition:color .15s,border-color .15s;}
+  .cs-close:hover{color:var(--ink);border-color:#3a4a58;}
+  .cs h1{font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.3px;margin:0 36px 10px 0;}
+  .cs .cs-by{font-size:13px;color:var(--muted);margin:0 0 6px;}
+  .cs .cs-sub{font-size:15px;color:#c6d2de;font-style:italic;margin:0 0 26px;line-height:1.5;}
+  .cs h2{font-size:18px;font-weight:800;letter-spacing:-.2px;margin:30px 0 12px;
+    padding-bottom:7px;border-bottom:1px solid var(--line);color:var(--accent);}
+  .cs p{font-size:15px;line-height:1.68;color:#d4dde6;margin:0 0 15px;}
+  .cs ul{margin:0 0 16px;padding-left:0;list-style:none;}
+  .cs li{position:relative;padding-left:20px;margin:0 0 11px;font-size:14.5px;line-height:1.6;color:#d4dde6;}
+  .cs li:before{content:"";position:absolute;left:3px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--proj);}
+  .cs strong{color:var(--ink);font-weight:700;}
+  .cs .cs-note{margin-top:26px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;
+    background:var(--chip);font-size:13.5px;font-style:italic;color:var(--muted);line-height:1.55;}
+  @media(max-width:600px){ .cs-dialog{padding:36px 20px 40px;} .cs h1{font-size:22px;margin-right:30px;} }
 </style>
 </head>
 <body>
@@ -105,8 +143,8 @@
   <div class="brand">Liz Ferraro <span>· Tech Portfolio</span></div>
   <nav>
     <a href="https://github.com/lizferraro" target="_blank">GitHub</a>
-    <a href="https://www.linkedin.com/in/lizferraro" target="_blank">LinkedIn</a>
-    <a href="mailto:elizabeth.k.ferraro@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/lizferraro/" target="_blank">LinkedIn</a>
+    <a id="emaillink" href="#">Email</a>
   </nav>
 </header>
 
@@ -115,6 +153,8 @@
   <h1>Building across <em>security, code, and electronics</em> — one project at a time.</h1>
   <p>I'm Liz Ferraro, a Tampa-based tinkerer teaching myself into tech. I like building things and taking them apart to see how they work — cybersecurity labs, small apps and games, and hands-on electronics and maker projects. This is where I track what I'm learning and building, each project documented as a write-up. Tap a skill on any card to see everything it connects to.</p>
 </div>
+
+<section class="featured" id="featured"></section>
 
 <div class="controls">
   <div class="filters" id="statusfilters"></div>
@@ -127,13 +167,125 @@
 
 </div>
 
+<!-- ============ CASE STUDY MODAL — opened by the "Real-estate platform" card ============ -->
+<div class="cs-modal" id="cs-real-estate" tabindex="-1" aria-hidden="true">
+  <div class="cs-dialog" role="dialog" aria-modal="true" aria-label="Case study: building two real-estate sites with AI">
+    <button class="cs-close" aria-label="Close case study">×</button>
+    <article class="cs">
+      <h1>Building Gold Palm Homes and Tampa Bay Rentals with AI</h1>
+      <div class="cs-by">December 20, 2026 · Liz Ferraro</div>
+      <p class="cs-sub">Two live real-estate websites I designed and shipped by directing AI coding tools, and the decisions I owned along the way.</p>
+
+      <h2>Summary</h2>
+      <p>I designed and shipped two production websites for our real estate business, and I built them by directing AI coding tools rather than hiring a developer or buying off-the-shelf software.</p>
+      <ul>
+        <li><strong>goldpalmhomes.com</strong> is a home-search site: live MLS listings, maps, saved searches, a comparison tool, an agent CRM, and a resources library.</li>
+        <li><strong>tampabayrentals.com</strong> is a lead-generation site for the property-management side, live since August 2026.</li>
+      </ul>
+      <p>We'd tried the usual route: a CRM here, a lead platform there, each one expensive and none of them working the way we actually run the business. Rather than keep stitching subscriptions together, I built the platform we'd always wanted, one system we own and control. Both run on the same modern stack: Next.js for the app, Supabase (Postgres) for the database and file storage, Vercel for hosting and scheduled jobs, Resend for email, Stripe for payments, and Mapbox for maps. Listings come straight from the MLS through a licensed data feed.</p>
+      <p>What makes this more than a website is the parts that are easy to get wrong: a licensed data integration that has to stay inside its contract, a security model for public and private data, a content pipeline that uses AI without sounding like it, and the search-engine work that decides whether any of it gets found. I owned each of those decisions. The AI wrote most of the code; I set the requirements, made the judgment calls, and verified the result.</p>
+
+      <h2>Built by directing AI tools</h2>
+      <p>I built both sites with Claude Code, an AI coding tool that reads and writes files and runs commands while I direct it. The honest division of labor is this: the AI did the typing, and I did the thinking. I set the requirements, chose the architecture, made the calls the AI couldn't make for me, and checked its work before it shipped.</p>
+      <p>Two habits made that work at the scale of a real application:</p>
+      <ul>
+        <li><strong>The codebase documents its own decisions.</strong> Each repo carries a set of living documents: a project status file, a security file, a licensing-rules file, and a "learning plan" that records every trap we hit and what caused it. The rule is simple: when something costs more than an hour to figure out, it gets written down so the next session doesn't pay for it twice. This is what let me pick the work back up across dozens of sessions without losing the thread.</li>
+        <li><strong>I verified instead of trusting.</strong> The AI is fast and confident, which is exactly why a reviewer matters. The documents are full of cases where I checked a claim and it was wrong: a cost guard that was recording zero, a redirect that looked healthy on the first hop and dead on the last, a timestamp rule I read differently from the first draft and turned out to be right about. Catching those is the job.</li>
+      </ul>
+      <p>That is the real skill on display here. Not that an AI can write code, which everyone knows, but that someone without a computer-science degree can scope a real system, hold the AI to a standard, and own the result.</p>
+
+      <h2>The MLS data integration</h2>
+      <p>The listings on the site are real, and they come from the MLS through MLS Grid, a licensed feed built on the RESO Web API (the real-estate industry's standard data format). This is the hardest part of the whole build, because the data isn't mine. It's licensed, and the license has teeth: break the rules and the feed gets cut, which means a real estate site with no listings.</p>
+      <p>So I treated the license as a spec. I kept a reference file with the vendor's rules quoted word for word, next to our own reading of each one, so any future change could be tested against the actual wording instead of a memory of it. A few of the rules that shaped the design:</p>
+      <ul>
+        <li><strong>Photos can't be shown straight from the feed.</strong> The image links are for downloading only, so every photo is copied once into our own storage and served from there. Each one is tracked by its unique key, downloaded a single time, and removed when the MLS removes it.</li>
+        <li><strong>The feed is rate-limited by requests per second, not by volume.</strong> I built a pacing layer and a budget ledger that backs off before hitting the vendor's warning threshold, plus a lock so only one data job touches the feed at a time. The listings refresh on a fifteen-minute cycle.</li>
+        <li><strong>What may be displayed is defined by the license, not by what's technically possible.</strong> Sold data, valuations, and per-listing seller consent (some sellers opt out of showing their address or an automated estimate) each have their own rules, which I read against the MLS's own IDX policy rather than assuming.</li>
+      </ul>
+      <p>The lesson that stuck: compliance is a design input, not a disclaimer at the bottom of the page. Getting it right is what keeps the data flowing.</p>
+
+      <h2>Accounts, sign-in, and payments</h2>
+      <p>The home-search site has real accounts, and the account layer is where a site stops being a brochure and starts being an application.</p>
+      <ul>
+        <li><strong>Sign-in and roles.</strong> Visitors can browse everything without an account. Signed-in users get saved searches, favorites, and showing requests. Agents get a separate role with CRM access. Staff and admin are their own roles again, each gated so a user only reaches what their role allows.</li>
+        <li><strong>Payments through Stripe.</strong> Agents pay a $50-a-month membership, with a one-time setup fee charged only on a first signup and never on a reactivation. That distinction (first-time versus returning) is handled by checking for an existing customer record, and the whole billing flow runs through Stripe's hosted checkout and signed webhooks, so card data never touches our servers.</li>
+        <li><strong>A one-way Google Calendar sync.</strong> Agents can connect their Google Calendar so CRM tasks appear on it, using Google's OAuth sign-in so we never see their password.</li>
+        <li><strong>The lead pipeline is built to never lose a lead.</strong> On the rentals site, a lead is saved the moment it's submitted. Everything after that (the text to the owner, the confirmation email) is best-effort and wrapped so that if a notification fails, it's retried in the background and the visitor still sees a successful submission. A dropped email should never look like a dropped lead.</li>
+      </ul>
+      <p>None of this runs through a third-party CRM or an automation service like Zapier. It's our own code against our own database, which is the point: fewer moving parts to trust, and nothing leaking lead data to a vendor.</p>
+
+      <h2>Security and protecting the data</h2>
+      <p>This is the part I care about most, and it's the part most hobby sites skip. A public listing site is an open door by design (anyone can browse), which means every public route has to be safe on the assumption that a stranger is calling it.</p>
+      <p>The model I built on:</p>
+      <ul>
+        <li><strong>The database defends itself, not just the app.</strong> Postgres row-level security plus explicit grants control who can read and write each table, so a bug in the app can't hand out data the database wouldn't. Listing data is public to read and writable only by trusted server code. Anonymous actions, like submitting a lead, go through narrow, locked-down database functions rather than a blanket write permission.</li>
+        <li><strong>The automated jobs are authenticated and fail closed.</strong> Every scheduled job checks a shared secret, and if that secret is ever missing, the job denies the request instead of allowing it. A safety check that fails open isn't a safety check.</li>
+        <li><strong>User input is escaped before it ever lands in an email.</strong> A contact form that drops raw text into an email is a classic injection path into the owner's inbox. I made escaping the rule, not the exception.</li>
+        <li><strong>A bot-management layer sits in front</strong> to challenge scrapers and known AI crawlers while letting real search engines through.</li>
+      </ul>
+      <p><strong>The audit is the story I'd tell in an interview.</strong> I ran a security review of the site and found an exposure I wasn't looking for: a storage permission, set months earlier, that let the public key list every file in a bucket. I closed it with a database migration, then verified the fix by measurement rather than assumption (confirming the listing endpoint returned nothing while real images still loaded and the server-side jobs still worked). Then I added a daily security-and-usage report that watches storage growth, data-feed spend, and unusual crawl volume, with alert thresholds set in the empty gap between normal traffic and a bulk job, not tuned until they felt right.</p>
+      <p>Finding a hole you weren't hunting for, closing it cleanly, proving the fix, and then building the monitoring so the next one surfaces on its own: that's the loop security work actually runs on.</p>
+
+      <h2>Writing with AI without sounding like it</h2>
+      <p>Both sites publish articles (neighborhood guides, buyer and landlord explainers, market briefs) and I draft them with AI. The problem is that AI-written copy has a sound, and our whole pitch is that a real team answers the phone. Copy that reads like a machine wrote it quietly contradicts the business.</p>
+      <p>So I built a quality-control tool for exactly this. It's a scanner that checks every published article, page, and email against a growing list of "AI tells," the shapes that give generated text away. The list started small and grows every time I catch a new one by reading. A sample of what it flags:</p>
+      <ul>
+        <li>Filler and jargon words (seamless, robust, leverage, delve, and their cousins).</li>
+        <li>Titles that claim completeness ("The Complete Guide to") or use the colon-explainer shape ("X: What It Is and How to Y").</li>
+        <li>A one-line paragraph under a heading that just restates the heading.</li>
+        <li>Formal, uncontracted prose, measured by counting contractions, because a low ratio reads as generated even when nothing else does.</li>
+      </ul>
+      <p>The tool runs before an article goes live, not after. But the more important half is what it can't catch. A draft can pass every automated check and still be unpublishable, and those are the ones I catch by reading: a statistic dropped in with no frame a normal reader could use, a sentence written at the expertise level of the research instead of the homeowner reading it, a clever closing line that contradicts the article's own argument. The scanner handles the patterns. Judgment handles the rest, and I keep a written record of each miss so the judgment compounds instead of resetting.</p>
+      <p>This is the clearest example of the thing employers say they want: using AI to move fast, and being the one who catches what it gets wrong.</p>
+
+      <h2>Getting found: SEO and answer engines</h2>
+      <p>A site nobody finds is a hobby. Search visibility was a first-class requirement, and it drove both the architecture and the content.</p>
+      <p>On the technical side:</p>
+      <ul>
+        <li><strong>Only one copy of the site is allowed to be indexed.</strong> Each project serves the same code on a live domain and a staging host, so I gate indexing by hostname. The real domain is indexable; the staging host returns "do not index" on every request. Without that, two identical sites compete with each other in search and both lose.</li>
+        <li><strong>The old URLs were redirected, and verified by where they actually land.</strong> The rentals site replaced an older platform, and every old address maps to its new home. A redirect that returns a healthy status on the first hop but a dead page at the end is worse than none, because the search engine follows it, finds nothing, and drops the page's ranking. I swept the full chain to the final destination and caught four that looked fine on the first hop and were broken at the end.</li>
+        <li><strong>Canonical links, sitemaps, and structured metadata</strong> are generated from one source of truth, so the address in an email, the canonical tag, and the social preview can't drift apart.</li>
+      </ul>
+      <p>On content, the strongest play is the local one. I built a page per neighborhood we serve, and which areas earn a page is decided by Census data (renter share and rental counts) rather than by guesswork, so the effort goes where the demand is. Each page is written to answer the specific questions a buyer or an owner in that area actually types.</p>
+      <p>That last point matters more each year, because the "search engine" is increasingly an AI assistant that reads a page and answers in its own words. Writing in plain, direct language that states facts a model can lift cleanly, defining terms the first time they appear, and keeping the structure obvious is the same work that makes a page rank and makes it quotable by an AI answer. The content rules I built the site on were, without my planning it that way, answer-engine optimization.</p>
+
+      <h2>What this demonstrates</h2>
+      <p>Two live production sites, built and run by one person without a computer-science degree, carrying real traffic and real money. Pulled apart, the build touches:</p>
+      <ul>
+        <li><strong>Full-stack web development</strong> with a modern framework and a Postgres database.</li>
+        <li><strong>Database security</strong>, row-level security and grants, built in rather than bolted on.</li>
+        <li><strong>A licensed third-party API integration</strong> held to its contract, which is as much a compliance problem as a coding one.</li>
+        <li><strong>Payments and authentication</strong>, including hosted checkout and OAuth sign-in, so sensitive credentials stay off our servers.</li>
+        <li><strong>A security audit</strong> that found a real exposure, closed it, verified the fix, and left monitoring behind.</li>
+        <li><strong>Technical SEO and content strategy</strong>, measured against Census data and search behavior.</li>
+        <li><strong>An AI content pipeline</strong> with a quality-control tool I built to catch the machine's tells.</li>
+      </ul>
+      <p>The outcome is concrete: one system built around how we actually work, in place of a patchwork of subscriptions that each did part of the job.</p>
+      <p>But the skill underneath all of it is the one that will matter most going forward. I can take a real, messy requirement, direct AI tools to build it, hold them to a professional standard, and own the parts that need judgment: the security model, the license, the words on the page. The AI is the fastest junior developer in the world and the least trustworthy one. Knowing which is which, and checking its work, is the job. That's as true of a security analyst reviewing an AI-suggested fix as it is of a founder shipping a website, which is why this project points at both.</p>
+      <p class="cs-note">A note on what's in and out of this write-up: it describes the parts of the security model that are in place and the issues already resolved. It does not publish a live map of the site's current internals, by design.</p>
+    </article>
+  </div>
+</div>
+
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
+
+/* Email link, assembled in the browser so the address isn't written in the page
+   code where spam scrapers read it. To change it, edit the three parts below. */
+(function(){
+  const user=["elizabeth","k","ferraro"].join(".")+"+site";
+  const domain=["gmail","com"].join(".");
+  const a=document.getElementById("emaillink");
+  if(a) a.href="mai"+"lto:"+user+"\u0040"+domain;
+})();
 
 /* ============================================================
    DATA — edit here.
    ============================================================ */
-const DOMAINS={cyber:{label:"Cybersecurity"},code:{label:"Programming"},el:{label:"Electronics"}};
+const DOMAINS={
+  cyber:{label:"Cybersecurity",c:"#5E95D6",t:"#8DB5E6"},   /* blue */
+  code:{label:"Programming",c:"#6DB47C",t:"#95CBA0"},      /* green */
+  el:{label:"Electronics",c:"#FF9C5B",t:"#FFB07C"}};       /* bronze */
 const AREAS=[
   {id:"cy-found",label:"Foundations"},{id:"cy-net",label:"Networks & Wi-Fi"},{id:"cy-radio",label:"Radio & SDR"},
   {id:"cy-def",label:"Home Defense"},{id:"cy-blue",label:"Blue Team / SOC"},{id:"cy-off",label:"Offensive Lab"},
@@ -186,6 +338,7 @@ const PROJECTS=[
   {id:"cap1",domain:"cyber",label:"★ Tampa Signals",status:"planned",conn:["cy-radio","sdr","data","python"],summary:"CAPSTONE. A permanent ADS-B + AIS station with a month of data and a written analysis."},
   {id:"cap2",domain:"cyber",label:"★ Home SOC",status:"planned",conn:["cy-blue","logging","detect","ir"],summary:"CAPSTONE. Your whole network instrumented, with a documented investigation your rules caught."},
   {id:"cap3",domain:"cyber",label:"★ Purple range",status:"planned",conn:["cy-off","purple","attack","detect"],summary:"CAPSTONE. An isolated range: attack a VM, detect with your own rules, patch, prove the fix."},
+  {id:"realestate",domain:"code",label:"Real-estate platform",status:"done",modal:"real-estate",conn:["co-apps","js"],summary:"Two live sites (goldpalmhomes.com, tampabayrentals.com) built by directing AI tools: live MLS data, accounts, Stripe payments, a database security model, and SEO. Built to work the way we do, instead of a patchwork of SaaS tools.",featured:true,blurb:"Two live real-estate websites I designed and shipped by directing AI coding tools: live MLS listings, accounts and payments, a database security model, and search visibility. Built because no off-the-shelf software worked the way we run the business."},
   {id:"portfoliosite",domain:"code",label:"This portfolio site",status:"progress",conn:["co-apps","js"],summary:"A self-updating portfolio — HTML, CSS, and JavaScript."},
   {id:"swgame",domain:"code",label:"StopWatch game",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A little game coded in C++ for the M5Stack StopWatch. Embedded programming, not hardware building."},
   {id:"focuspet",domain:"code",label:"Focus Pet",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A focus-timer virtual pet programmed onto the M5Stack StopWatch."},
@@ -226,12 +379,13 @@ const connArea=it=>(it.conn||[]).map(id=>areaMap[id]).find(Boolean);
 let status="progress", activeSkill=null;
 
 function card(it){
-  const m=TYPE[it.t], title=it.label.replace("★ ","");
+  const m=TYPE[it.t], d=DOMAINS[it.domain], title=it.label.replace("★ ","");
   const area=connArea(it);
-  const gh=it.github?`<a class="gh" href="${it.github}" target="_blank">GitHub</a>`:`<span class="soon">Write-up coming</span>`;
+  const gh=it.modal?`<a class="gh cs-open" href="#${it.modal}" data-modal="${it.modal}">Read case study →</a>`
+    :it.github?`<a class="gh" href="${it.github}" target="_blank">GitHub</a>`:`<span class="soon">Write-up coming</span>`;
   const li=it.linkedin?`<a class="li" href="${it.linkedin}" target="_blank">LinkedIn</a>`:"";
   const chips=connSkills(it).map(id=>`<span class="chip${id===activeSkill?' on':''}" data-skill="${id}">${skillMap[id]}</span>`).join("");
-  return `<article class="card" style="--c:${m.c};--ct:${m.t}">
+  return `<article class="card" style="--c:${d.c};--ct:${d.t}">
     <div class="meta"><span class="type">${m.label}</span><span class="pill ${it.status}">${statusLabel[it.status]}</span></div>
     <h3>${title}</h3>${area?`<div class="area">${area}</div>`:""}
     <p>${it.summary||""}</p>
@@ -239,6 +393,21 @@ function card(it){
     <div class="links">${gh}${li}</div>
   </article>`;
 }
+
+function renderFeatured(){
+  const el=document.getElementById("featured");
+  const items=[...PROJECTS,...CERTS,...JOBS].filter(i=>i.featured);
+  if(!items.length){el.style.display="none";return;}
+  el.innerHTML=`<div class="label">Featured</div><div class="fgrid">`+items.map(it=>{
+    const d=DOMAINS[it.domain], title=it.label.replace("★ ","");
+    const btn=it.modal?`<a class="gh" href="#${it.modal}" data-modal="${it.modal}">Read case study →</a>`
+      :it.github?`<a class="gh" href="${it.github}" target="_blank">See the write-up →</a>`:"";
+    return `<article class="fcard" style="--c:${d.c};--ct:${d.t}">
+      <div class="meta"><span class="type">${d.label}</span><span class="pill ${it.status}">${statusLabel[it.status]}</span></div>
+      <h3>${title}</h3><p>${it.blurb||it.summary||""}</p>
+      ${btn?`<div class="links">${btn}</div>`:""}</article>`;}).join("")+`</div>`;
+}
+renderFeatured();
 
 function render(){
   const root=document.getElementById("sections");
@@ -249,7 +418,7 @@ function render(){
     if(activeSkill) items=items.filter(i=>(i.conn||[]).includes(activeSkill));
     const total=allItems(dom).length;
     if(activeSkill && !items.length) return;           // hide empty domains while cross-filtering
-    html+=`<section class="domain"><div class="domain-head"><h2>${DOMAINS[dom].label}</h2>`+
+    html+=`<section class="domain" style="--dc:${DOMAINS[dom].c}"><div class="domain-head"><h2>${DOMAINS[dom].label}</h2>`+
       `<span class="count">${items.length} of ${total}</span></div>`;
     if(items.length) html+=`<div class="grid">${items.map(card).join("")}</div>`;
     else html+=`<div class="empty">Nothing ${statusLabel[status].toLowerCase()} here yet.</div>`;
@@ -276,6 +445,44 @@ chips.forEach(([k,lab])=>{const b=document.createElement("button");b.textContent
   b.onclick=()=>{status=k;[...fbar.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");render();};
   fbar.appendChild(b);});
 render();
+
+/* ============================================================
+   CASE STUDY MODAL — open in place, with a shareable #hash URL
+   so the link is sharable and the browser Back button closes it.
+   ============================================================ */
+(function(){
+  function open(id){
+    const m=document.getElementById("cs-"+id);
+    if(!m) return;
+    m.classList.add("open"); m.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+    m.querySelector(".cs-dialog").scrollTop=0;
+    if(location.hash!=="#"+id) history.pushState({cs:id},"","#"+id);
+    m.focus();
+  }
+  function close(clearHash){
+    const m=document.querySelector(".cs-modal.open");
+    if(!m) return;
+    m.classList.remove("open"); m.setAttribute("aria-hidden","true");
+    document.body.style.overflow="";
+    if(clearHash && location.hash) history.pushState("",document.title,location.pathname+location.search);
+  }
+  // Open from a card button; close from the × or a click on the backdrop.
+  document.addEventListener("click",function(e){
+    const opener=e.target.closest("[data-modal]");
+    if(opener){ e.preventDefault(); open(opener.dataset.modal); return; }
+    if(e.target.closest(".cs-close") || e.target.classList.contains("cs-modal")) close(true);
+  });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(true); });
+  // Back/forward: reopen if the hash points at a case study, otherwise close.
+  window.addEventListener("popstate",function(){
+    const id=location.hash.slice(1);
+    if(id && document.getElementById("cs-"+id)) open(id); else close(false);
+  });
+  // Direct link (someone lands on lizferraro.com/#real-estate): open on load.
+  const h=location.hash.slice(1);
+  if(h && document.getElementById("cs-"+h)) open(h);
+})();
 </script>
 </body>
 </html>
