@@ -20,6 +20,9 @@
   EDIT YOUR TEXT in the two marked spots (name/links, and the intro).
   EDIT YOUR PROJECTS in the DATA block inside the <script> below.
     status: "planned" | "progress" | "done"
+    DATES (optional): started:"2026-12-15" and completed:"2026-12-20",
+    always written year-month-day (or just "2026-06" for a month). They show on the card and drive the
+    Newest / Oldest sort. Undated projects sort after dated ones.
     Mark done: set status:"done" and add github:"https://..."
     (and optionally linkedin:"...") — the card lights up and the
     button goes live.
@@ -52,6 +55,10 @@
   .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 2px;
     position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;}
   .filters{display:flex;gap:6px;flex-wrap:wrap;}
+  .sortbox{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+  .sortbox select{background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+    font:inherit;font-weight:600;padding:6px 12px;cursor:pointer;}
+  .card .dates{font-size:11px;color:var(--muted);margin:-4px 0 8px;}
   .filters button{border:1px solid var(--line);background:var(--chip);color:var(--muted);
     font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .15s;}
   .filters button:hover{color:var(--ink);}
@@ -164,6 +171,12 @@
 
 <div class="controls">
   <div class="filters" id="statusfilters"></div>
+  <label class="sortbox">Sort
+    <select id="sortorder">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+    </select>
+  </label>
 </div>
 <div class="skillbanner" id="skillbanner"></div>
 
@@ -329,6 +342,58 @@
   </div>
 </div>
 
+<!-- ============ WRITE-UP MODAL — opened by the "Lab setup" card ============ -->
+<div class="cs-modal" id="cs-lab-setup" tabindex="-1" aria-hidden="true">
+  <div class="cs-dialog" role="dialog" aria-modal="true" aria-label="Write-up: setting up my Kali Linux home lab">
+    <button class="cs-close" aria-label="Close write-up">×</button>
+    <article class="cs">
+      <h1>Setting Up My Kali Linux Home Lab</h1>
+      <div class="cs-by">December 7–8, 2026 · Liz Ferraro</div>
+      <p class="cs-sub">How I turned an old laptop into a virtual lab for security practice, and what I learned setting it up.</p>
+
+      <h2>Summary</h2>
+      <p>I set up a Kali Linux virtual machine on a repurposed laptop running Linux Mint, so I have a safe place to practice security tools without touching my everyday computer. The setup took two days: building the virtual machine on December 7, then updating it, securing it, and saving a clean snapshot on December 8.</p>
+      <p>I worked through it with an AI assistant as a tutor, asking for an explanation of each command before running it, and I kept a daily log of what I did and what went wrong.</p>
+
+      <h2>The hardware</h2>
+      <ul>
+        <li><strong>Host laptop:</strong> an older ASUS ZenBook with a 6th-generation Intel Core processor, 12 GB of RAM, and about 470 GB of storage.</li>
+        <li><strong>Host operating system:</strong> Linux Mint 22.3 Cinnamon, which I installed on December 3 in place of Windows.</li>
+        <li><strong>Virtualization:</strong> virt-manager, a desktop app for managing virtual machines through KVM, QEMU, and libvirt, the virtualization tools built into Linux.</li>
+      </ul>
+
+      <h2>Building the virtual machine</h2>
+      <ul>
+        <li><strong>Checking the laptop first.</strong> Before installing anything, I confirmed the processor supports hardware virtualization (Intel VT-x) with <code>lscpu</code>, and checked free disk space with <code>df -h</code> and memory with <code>free -h</code>. That's also where I learned how pipes and <code>grep</code> let one command filter another's output.</li>
+        <li><strong>Permissions.</strong> To run virtual machines, my user account needed to join the <code>kvm</code> and <code>libvirt</code> groups. I saved a backup of my current groups to a file first, then added them with <code>usermod -aG</code>. The <code>-a</code> matters: without it, the command replaces your groups instead of adding to them. Logging out wasn't enough for the change to take effect, and it only applied after a full reboot.</li>
+        <li><strong>Getting Kali.</strong> I downloaded Kali's prebuilt image for QEMU, checked its SHA-256 hash against the published one to confirm the file wasn't altered or corrupted, extracted it with <code>7z</code>, and moved it to the folder libvirt uses for disk images.</li>
+        <li><strong>Creating the VM.</strong> I imported the disk image into virt-manager and gave the VM 4 GB of RAM and 2 processor cores, which leaves enough for the host to stay responsive.</li>
+      </ul>
+
+      <h2>Securing it and saving a clean state</h2>
+      <ul>
+        <li>I changed the default password and ran a full system update before using the VM for anything.</li>
+        <li>During setup I typed the new password into the wrong window by mistake, a chat window instead of the terminal. I treated it as exposed and changed it again right away. Since then I check which window has focus before typing a password.</li>
+        <li>Once the update finished, I shut the VM down and took a snapshot named "clean." If an exercise breaks something, I can roll the whole machine back to that point in seconds.</li>
+      </ul>
+
+      <h2>Troubleshooting since</h2>
+      <p>The first time I restarted the lab, the VM wouldn't start because its virtual network wasn't running. I started it with <code>virsh net-start default</code> and set it to start automatically with <code>virsh net-autostart default</code>. The same session threw a warning labeled "CRITICAL" from the viewer app that turned out to be harmless, which taught me to judge an error by what actually broke rather than by how alarming the wording is.</p>
+
+      <h2>What I learned</h2>
+      <ul>
+        <li>How virtualization works on Linux, and how the pieces (KVM, QEMU, libvirt, virt-manager) fit together.</li>
+        <li>Why to verify a download's hash before trusting it.</li>
+        <li>The difference between a saved setting and an active one, and why some changes need a reboot.</li>
+        <li>To back up before a risky change, and to read a command before pressing Enter.</li>
+      </ul>
+
+      <h2>What's next</h2>
+      <p>Right now the VM sits on libvirt's default network, which shares the host's internet connection. The next step is a separate, isolated network with a second, deliberately vulnerable virtual machine to practice against, so practice traffic never reaches my home network.</p>
+    </article>
+  </div>
+</div>
+
 <script>
 document.getElementById("yr").textContent=new Date().getFullYear();
 
@@ -371,7 +436,8 @@ const LANGS=[
   {id:"js",domain:"code",label:"JavaScript",status:"planned"}];
 const PROJECTS=[
   {id:"p11",domain:"cyber",label:"Linux license",status:"planned",conn:["cy-found","linux"],summary:"A documented tour of the Linux command line, ending in a cheat sheet I write myself."},
-  {id:"p12",domain:"cyber",label:"Lab setup",status:"progress",conn:["cy-found","linux"],summary:"Kali and a target VM on an isolated host-only network, with snapshots so I can reset and reuse it."},
+  {id:"p12",domain:"cyber",label:"Lab setup",status:"done",started:"2026-12-07",completed:"2026-12-08",modal:"lab-setup",modalLabel:"Read write-up →",conn:["cy-found","linux"],summary:"A Kali Linux virtual machine on a repurposed Linux Mint laptop, built with KVM and virt-manager, with a clean snapshot to roll back to."},
+  {id:"thm-presec",domain:"cyber",label:"TryHackMe Pre Security path",status:"progress",started:"2026-12-15",conn:["cy-found","netbasics","linux"],summary:"TryHackMe's beginner path covering networking basics, how the web works, and Linux and Windows fundamentals."},
   {id:"p13",domain:"cyber",label:"Networking ground-up",status:"planned",conn:["cy-found","netbasics"],summary:"Diagram my home network and map the OSI layers to traffic I capture."},
   {id:"p14",domain:"cyber",label:"First Python tool",status:"planned",conn:["cy-found","python","netbasics"],summary:"Write a port scanner and a log parser from scratch: sockets, loops, file I/O."},
   {id:"p21",domain:"cyber",label:"Wireshark fluency",status:"planned",conn:["cy-net","wireshark"],summary:"Dissect a DNS lookup, a TCP handshake, and an HTTPS session; see what encryption hides."},
@@ -383,7 +449,7 @@ const PROJECTS=[
   {id:"p32",domain:"cyber",label:"ADS-B tracker",status:"planned",conn:["cy-radio","sdr","python","data"],summary:"A Raspberry Pi station that logs the aircraft passing over my part of Tampa."},
   {id:"p33",domain:"cyber",label:"AIS ship tracker",status:"planned",conn:["cy-radio","sdr","data"],summary:"Same station, now logging Port of Tampa cruise and cargo traffic over time."},
   {id:"p34",domain:"cyber",label:"Signals analysis",status:"planned",conn:["cy-radio","data","python"],summary:"Analyze weeks of my own ADS-B and AIS logs in Python to find patterns."},
-  {id:"p41",domain:"cyber",label:"Pi-hole, properly",status:"progress",conn:["cy-def","dns","logging"],summary:"Finish the Pi-hole, then read its query logs to learn what 'normal' looks like."},
+  {id:"p41",domain:"cyber",label:"Pi-hole, properly",status:"planned",conn:["cy-def","dns","logging"],summary:"Set up Pi-hole on a Raspberry Pi to filter DNS for my home network, then read its query logs to learn what normal traffic looks like."},
   {id:"p42",domain:"cyber",label:"Segmentation",status:"planned",conn:["cy-def","seg"],summary:"Put IoT and lab gear on separate networks and document the trust boundaries."},
   {id:"p43",domain:"cyber",label:"Central logging",status:"planned",conn:["cy-def","logging"],summary:"Stand up a log collector on a Pi; pull in router, Pi-hole, and host logs."},
   {id:"p44",domain:"cyber",label:"Detection rules",status:"planned",conn:["cy-def","detect","logging"],summary:"Write alerts for a new device, suspicious DNS, or an internal port scan, then tune them to cut false alarms."},
@@ -400,8 +466,8 @@ const PROJECTS=[
   {id:"cap1",domain:"cyber",label:"★ Tampa Signals",status:"planned",conn:["cy-radio","sdr","data","python"],summary:"CAPSTONE. A permanent ADS-B + AIS station with a month of data and a written analysis."},
   {id:"cap2",domain:"cyber",label:"★ Home SOC",status:"planned",conn:["cy-blue","logging","detect","ir"],summary:"CAPSTONE. My whole home network instrumented, with a written investigation of something my rules caught."},
   {id:"cap3",domain:"cyber",label:"★ Purple range",status:"planned",conn:["cy-off","purple","attack","detect"],summary:"CAPSTONE. An isolated range: attack a VM, detect with your own rules, patch, prove the fix."},
-  {id:"realestate",domain:"code",label:"Real-estate platform",status:"done",modal:"real-estate",conn:["co-apps","js"],summary:"Two live sites (goldpalmhomes.com, tampabayrentals.com) built by directing AI tools: live MLS data, accounts, Stripe payments, a database security model, and SEO. Built to work the way we do, instead of a patchwork of SaaS tools.",featured:true,blurb:"Two live real-estate websites I designed and shipped by directing AI coding tools: live MLS listings, accounts and payments, a database security model, and search visibility. Built because no off-the-shelf software worked the way we run the business."},
-  {id:"portfoliosite",domain:"code",label:"This portfolio site",status:"done",modal:"portfolio-site",modalLabel:"Read write-up →",featured:true,conn:["co-apps","js","dns"],summary:"A single-page site I built with AI tools and launched myself on GitHub Pages, with my own domain, DNS, and HTTPS.",blurb:"How I built and launched this site: a data-driven single page, GitHub Pages hosting, my own domain and DNS records, HTTPS, and the small security decisions along the way. Built with AI tools, with every step explained before I made it."},
+  {id:"realestate",domain:"code",label:"Real-estate platform",status:"done",started:"2026-06",completed:"2026-09",modal:"real-estate",conn:["co-apps","js"],summary:"Two live sites (goldpalmhomes.com, tampabayrentals.com) built by directing AI tools: live MLS data, accounts, Stripe payments, a database security model, and SEO. Built to work the way we do, instead of a patchwork of SaaS tools.",featured:true,blurb:"Two live real-estate websites I designed and shipped by directing AI coding tools: live MLS listings, accounts and payments, a database security model, and search visibility. Built because no off-the-shelf software worked the way we run the business."},
+  {id:"portfoliosite",domain:"code",label:"This portfolio site",status:"done",started:"2026-12-20",completed:"2026-12-20",modal:"portfolio-site",modalLabel:"Read write-up →",featured:true,conn:["co-apps","js","dns"],summary:"A single-page site I built with AI tools and launched myself on GitHub Pages, with my own domain, DNS, and HTTPS.",blurb:"How I built and launched this site: a data-driven single page, GitHub Pages hosting, my own domain and DNS records, HTTPS, and the small security decisions along the way. Built with AI tools, with every step explained before I made it."},
   {id:"swgame",domain:"code",label:"StopWatch game",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A small game written in C++ for the M5Stack StopWatch."},
   {id:"focuspet",domain:"code",label:"Focus Pet",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A focus-timer virtual pet programmed onto the M5Stack StopWatch."},
   {id:"craftingtable",domain:"el",label:"Crafting table kit",status:"planned",conn:["el-build","solder"],summary:"An electronics kit I'm building with my kids, assembling and wiring the components."},
@@ -433,12 +499,27 @@ function allItems(dom){
   CERTS.filter(c=>c.domain===dom).forEach(c=>out.push({...c,t:"cert"}));
   JOBS.filter(j=>j.domain===dom).forEach(j=>out.push({...j,t:"job"}));
   const rank={done:0,progress:1,planned:2};
-  return out.sort((a,b)=>rank[a.status]-rank[b.status]);
+  return out.sort((a,b)=>{
+    const da=sortDate(a), db=sortDate(b);
+    if(da&&db&&da!==db) return sortOrder==="newest" ? (da<db?1:-1) : (da<db?-1:1);
+    if(da&&!db) return -1;
+    if(db&&!da) return 1;
+    return rank[a.status]-rank[b.status];
+  });
 }
 const connSkills=it=>(it.conn||[]).filter(id=>skillMap[id]);
 const connArea=it=>(it.conn||[]).map(id=>areaMap[id]).find(Boolean);
 
-let status="all", activeSkill=null;
+let status="all", activeSkill=null, sortOrder="newest";
+const sortDate=it=>it.completed||it.started||"";
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDate(d){ const [y,m,day]=d.split("-").map(Number); return day?`${MONTHS[m-1]} ${day}, ${y}`:`${MONTHS[m-1]} ${y}`; }
+function dateLine(it){
+  const parts=[];
+  if(it.started) parts.push("Started "+fmtDate(it.started));
+  if(it.completed) parts.push("Completed "+fmtDate(it.completed));
+  return parts.length?`<div class="dates">${parts.join(" · ")}</div>`:"";
+}
 
 function card(it){
   const m=TYPE[it.t], d=DOMAINS[it.domain], title=it.label.replace("★ ","");
@@ -449,7 +530,7 @@ function card(it){
   const chips=connSkills(it).map(id=>`<span class="chip${id===activeSkill?' on':''}" data-skill="${id}">${skillMap[id]}</span>`).join("");
   return `<article class="card" style="--c:${d.c};--ct:${d.t}">
     <div class="meta"><span class="type">${m.label}</span><span class="pill ${it.status}">${statusLabel[it.status]}</span></div>
-    <h3>${title}</h3>${area?`<div class="area">${area}</div>`:""}
+    <h3>${title}</h3>${area?`<div class="area">${area}</div>`:""}${dateLine(it)}
     <p>${it.summary||""}</p>
     ${chips?`<div class="uses">${chips}</div>`:""}
     <div class="links">${gh}${li}</div>
@@ -506,6 +587,7 @@ const fbar=document.getElementById("statusfilters");
 chips.forEach(([k,lab])=>{const b=document.createElement("button");b.textContent=lab;if(k==="all")b.classList.add("on");
   b.onclick=()=>{status=k;[...fbar.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");render();};
   fbar.appendChild(b);});
+document.getElementById("sortorder").onchange=e=>{sortOrder=e.target.value;render();};
 render();
 
 /* ============================================================
