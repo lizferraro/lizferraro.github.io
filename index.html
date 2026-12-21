@@ -4,30 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Liz Ferraro · Tech Portfolio</title>
-<meta name="description" content="Cybersecurity labs, code, and electronics builds by Liz Ferraro, documented as I learn.">
+<meta name="description" content="Cybersecurity and AI-assisted development projects by Liz Ferraro, documented as I learn.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lizferraro.com/">
 <meta property="og:title" content="Liz Ferraro · Tech Portfolio">
-<meta property="og:description" content="Cybersecurity labs, code, and electronics builds, documented as I learn.">
+<meta property="og:description" content="Cybersecurity and AI-assisted development projects, documented as I learn.">
 <meta property="og:image" content="https://lizferraro.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <!--
   ============================================================
-  YOUR HOMEPAGE — one self-contained file. Upload as index.html.
-  ------------------------------------------------------------
+  YOUR HOMEPAGE: one self-contained file. Upload as index.html.
   EDIT YOUR TEXT in the two marked spots (name/links, and the intro).
-  EDIT YOUR PROJECTS in the DATA block inside the <script> below.
-    status: "planned" | "progress" | "done"
-    DATES (optional): started:"2026-12-15" and completed:"2026-12-20",
-    always written year-month-day (or just "2026-06" for a month). They show on the card and drive the
-    Newest / Oldest sort. Undated projects sort after dated ones.
-    Mark done: set status:"done" and add github:"https://..."
-    (and optionally linkedin:"...") — the card lights up and the
-    button goes live.
-    "conn" lists the skills a project uses; those become the
-    clickable chips that cross-link your work together.
+  EDIT YOUR PROJECTS in the DATA block inside the script near the
+  bottom; the notes there explain every field.
   ============================================================
 -->
 <style>
@@ -147,6 +138,27 @@
   .cs .cs-note{margin-top:26px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;
     background:var(--chip);font-size:13.5px;font-style:italic;color:var(--muted);line-height:1.55;}
   @media(max-width:600px){ .cs-dialog{padding:36px 20px 40px;} .cs h1{font-size:22px;margin-right:30px;} }
+
+  /* ===== Topic colors, filters, single project grid ===== */
+  .hero h1 em.c-ai{color:var(--code);} .hero h1 em.c-grc{color:var(--el);}
+  .filterbar{display:flex;flex-direction:column;gap:10px;margin:30px 0 0;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;}
+  @media(max-width:600px){ .filterbar{position:static;} }
+  .frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .frow .lbl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);min-width:58px;}
+  .pills{display:flex;gap:6px;flex-wrap:wrap;}
+  .pills button{border:1px solid var(--line);background:var(--chip);color:var(--muted);
+    font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .15s;}
+  .pills button:hover{color:var(--ink);}
+  .pills button.on{background:var(--ink);color:#0e1319;border-color:var(--ink);}
+  .pills.topics button{border-color:color-mix(in srgb,var(--tc) 55%,var(--line));color:var(--tc);}
+  .pills.topics button.on{background:var(--tc);color:#0e1319;border-color:var(--tc);}
+  .selects{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;}
+  .selects label{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);}
+  .selects select{background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;
+    font:inherit;font-weight:600;padding:6px 12px;cursor:pointer;}
+  .card .topics,.fcard .topics{font-size:11px;font-weight:600;margin:-2px 0 8px;}
+  .card .topics span+span:before,.fcard .topics span+span:before{content:" · ";color:var(--muted);}
+  @media(max-width:600px){ .selects{margin-left:0;} .frow .lbl{min-width:0;width:100%;} }
 </style>
 </head>
 <body>
@@ -164,24 +176,30 @@
 
 <!-- ============ EDIT: headline + intro ============ -->
 <div class="hero">
-  <h1>Learning <em class="c-cyber">security</em>, <em class="c-code">code</em>, and <em class="c-el">electronics</em> by building things.</h1>
-  <p>I'm Liz Ferraro, and I'm teaching myself tech from Tampa. I like building things and taking them apart to see how they work, from cybersecurity labs to small apps and games to electronics projects. This is where I track what I'm learning, with a write-up for each project as I finish it. Tap a skill on any card to see everything that uses it.</p>
+  <h1>Training for a career in <em class="c-cyber">cybersecurity</em>, and building with <em class="c-ai">AI tools</em> along the way.</h1>
+  <p>I'm Liz Ferraro, based in Tampa, and I'm building my foundations in cybersecurity. I also build working software by directing AI coding agents, which has taught me to test, question, and secure what gets built. I'm learning across the field before I specialize, so this page tracks everything I'm working on. Every project here is real, finished or in progress, with a write-up once it's done. Filter by topic or skill, or sort by date to see the timeline. Tapping a skill on any card works too.</p>
 </div>
 
 <section class="featured" id="featured"></section>
 
-<div class="controls">
-  <div class="filters" id="statusfilters"></div>
-  <label class="sortbox">Sort
-    <select id="sortorder">
-      <option value="newest">Newest first</option>
-      <option value="oldest">Oldest first</option>
-    </select>
-  </label>
+<div class="filterbar" id="filters">
+  <div class="frow"><span class="lbl">Topic</span><div class="pills topics" id="topicpills"></div>
+    <div class="selects">
+      <label>Skill <select id="skillselect"></select></label>
+      <label>Sort <select id="sortorder"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+    </div>
+  </div>
 </div>
-<div class="skillbanner" id="skillbanner"></div>
 
-<div id="sections"></div>
+<section class="featured projects" id="projects">
+  <div class="domain-head"><h2>Projects</h2><span class="count" id="count-projects"></span></div>
+  <div class="grid" id="grid-projects"></div>
+</section>
+
+<section class="featured projects" id="training">
+  <div class="domain-head"><h2>Training &amp; credentials</h2><span class="count" id="count-training"></span></div>
+  <div class="grid" id="grid-training"></div>
+</section>
 
 <footer>© <span id="yr"></span> Liz Ferraro · Tampa, FL · Self-built projects on owned gear.</footer>
 
@@ -271,7 +289,7 @@
       <h2>What this demonstrates</h2>
       <p>Two live production sites, built and run by one person, with real traffic and real payments. The work covered:</p>
       <ul>
-        <li><strong>Full-stack web development</strong> with a modern framework and a Postgres database.</li>
+        <li><strong>A full-stack web application</strong> (Next.js and Postgres), built by directing AI coding agents rather than writing the code by hand.</li>
         <li><strong>Database security</strong>, row-level security and grants, built in rather than bolted on.</li>
         <li><strong>A licensed third-party API integration</strong> held to its contract, which is as much a compliance problem as a coding one.</li>
         <li><strong>Payments and authentication</strong>, including hosted checkout and OAuth sign-in, so sensitive credentials stay off our servers.</li>
@@ -302,8 +320,8 @@
       <h2>What I built</h2>
       <ul>
         <li><strong>One self-contained page.</strong> The whole site is a single HTML file with its own styling and JavaScript, so there's nothing to install and no separate files to keep in sync.</li>
-        <li><strong>Project cards built from a short data list.</strong> Each project is one line of data with a status of planned, in progress, or complete. The page builds the cards from that list, so updating the site usually means changing a word in one line.</li>
-        <li><strong>Filters and skill links.</strong> Visitors can filter by status, and tapping a skill like DNS or Linux shows every project that uses it.</li>
+        <li><strong>Project cards built from a short data list.</strong> Each project is one line of data with a type, topics, a status, and dates, and the type decides whether it lands under Projects or Training &amp; credentials. The page builds the cards from that list, so updating the site usually means changing a word in one line.</li>
+        <li><strong>Filters and skill links.</strong> Visitors can filter by topic and skill, sort by date, and tap a skill like DNS or Linux to see every project that uses it.</li>
         <li><strong>Write-ups that open in place.</strong> Longer write-ups like this one open in a scrollable window over the page. Each has its own link, like lizferraro.com/#portfolio-site, so I can send someone straight to it, and the browser's back button closes it.</li>
         <li><strong>Link previews.</strong> I added preview tags and a custom image so the link displays properly when it's shared on LinkedIn or in a message.</li>
       </ul>
@@ -338,7 +356,7 @@
       </ul>
 
       <h2>What's next</h2>
-      <p>The site will grow with my lab work. Each project moves from planned to in progress to complete, and gets a write-up when it's done. The first lab write-ups will cover my home lab setup and a Pi-hole DNS filter.</p>
+      <p>The site grows with my work. A project appears here once I've started it, moves to complete when it's done, and gets a write-up then. Only real work goes on the page, not a wish list.</p>
     </article>
   </div>
 </div>
@@ -409,186 +427,133 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 
 /* ============================================================
    DATA — edit here.
+   Each project is one line. Fields:
+     type:   "casestudy" | "project" | "capstone"  -> Projects section
+             "training" | "cert"                    -> Training & credentials section
+     topics: "cyber" and/or "ai" (the first one sets the card color)
+             (add a new topic to TOPICS once there is real work for it)
+     status: "progress" | "done"
+     started / completed: "2026-12-15" (or "2026-06" for a month)
+     skills: ids from SKILLS below (the bronze chips)
+     modal:  id of a write-up on this page; github:"https://..." links out
+     featured:true also shows it in the Featured section
    ============================================================ */
-const DOMAINS={
-  cyber:{label:"Cybersecurity",c:"#5E95D6",t:"#8DB5E6"},   /* blue */
-  code:{label:"Programming",c:"#6DB47C",t:"#95CBA0"},      /* green */
-  el:{label:"Electronics",c:"#FF9C5B",t:"#FFB07C"}};       /* bronze */
-const AREAS=[
-  {id:"cy-found",label:"Foundations"},{id:"cy-net",label:"Networks & Wi-Fi"},{id:"cy-radio",label:"Radio & SDR"},
-  {id:"cy-def",label:"Home Defense"},{id:"cy-blue",label:"Blue Team / SOC"},{id:"cy-off",label:"Offensive Lab"},
-  {id:"co-lang",label:"Languages"},{id:"co-apps",label:"Apps & Web"},{id:"co-embed",label:"Embedded & Devices"},
-  {id:"co-games",label:"Game Dev"},{id:"el-arduino",label:"Arduino"},{id:"el-build",label:"Kits & Builds"},{id:"el-robotics",label:"Robotics"}];
-const SKILLS=[
-  {id:"linux",domain:"cyber",label:"Linux"},{id:"netbasics",domain:"cyber",label:"Networking"},
-  {id:"wireshark",domain:"cyber",label:"Wireshark"},{id:"wifi",domain:"cyber",label:"802.11 / Wi-Fi"},
-  {id:"nmap",domain:"cyber",label:"Scanning"},{id:"sdr",domain:"cyber",label:"SDR / RF"},
-  {id:"data",domain:"cyber",label:"Data analysis"},{id:"dns",domain:"cyber",label:"DNS"},
-  {id:"seg",domain:"cyber",label:"Segmentation"},{id:"logging",domain:"cyber",label:"Logging"},
-  {id:"detect",domain:"cyber",label:"Detection"},{id:"mitre",domain:"cyber",label:"MITRE ATT&CK"},
-  {id:"ir",domain:"cyber",label:"Incident response"},{id:"intel",domain:"cyber",label:"Threat intel"},
-  {id:"attack",domain:"cyber",label:"Attack concepts"},{id:"purple",domain:"cyber",label:"Purple team"},
-  {id:"flashing",domain:"code",label:"Firmware flashing"},{id:"micropy",domain:"code",label:"Device I/O"},
-  {id:"solder",domain:"el",label:"Soldering"},{id:"breadboard",domain:"el",label:"Breadboarding"},
-  {id:"circuits",domain:"el",label:"Circuits"},{id:"elsensors",domain:"el",label:"Sensors & motors"}];
-const LANGS=[
-  {id:"python",domain:"code",label:"Python",status:"progress"},{id:"csharp",domain:"code",label:"C#",status:"planned"},
-  {id:"cpp",domain:"code",label:"C++",status:"planned"},{id:"bash",domain:"code",label:"Bash",status:"progress"},
-  {id:"js",domain:"code",label:"JavaScript",status:"planned"}];
+const TOPICS={
+  cyber:{label:"Cybersecurity",c:"#5E95D6",t:"#8DB5E6"},
+  ai:{label:"AI-assisted dev",c:"#6DB47C",t:"#95CBA0"}};
+const TYPES={casestudy:"Case study",project:"Project",training:"Training",cert:"Certification",capstone:"Capstone"};
+const SKILLS={
+  aidev:"AI-assisted development", scoping:"Requirements & scoping", testing:"Testing & QA",
+  debugging:"Debugging", secreview:"Security review", accessctl:"Access control",
+  licensing:"Data licensing compliance", linux:"Linux", virt:"Virtualization", dns:"DNS",
+  networking:"Networking", hosting:"Web hosting", osint:"OSINT", phishing:"Phishing analysis",
+  frameworks:"Security frameworks"};
+
 const PROJECTS=[
-  {id:"p11",domain:"cyber",label:"Linux license",status:"planned",conn:["cy-found","linux"],summary:"A documented tour of the Linux command line, ending in a cheat sheet I write myself."},
-  {id:"p12",domain:"cyber",label:"Lab setup",status:"done",started:"2026-12-07",completed:"2026-12-08",modal:"lab-setup",modalLabel:"Read write-up →",conn:["cy-found","linux"],summary:"A Kali Linux virtual machine on a repurposed Linux Mint laptop, built with KVM and virt-manager, with a clean snapshot to roll back to."},
-  {id:"thm-presec",domain:"cyber",label:"TryHackMe Pre Security path",status:"progress",started:"2026-12-15",conn:["cy-found","netbasics","linux"],summary:"TryHackMe's beginner path covering networking basics, how the web works, and Linux and Windows fundamentals."},
-  {id:"p13",domain:"cyber",label:"Networking ground-up",status:"planned",conn:["cy-found","netbasics"],summary:"Diagram my home network and map the OSI layers to traffic I capture."},
-  {id:"p14",domain:"cyber",label:"First Python tool",status:"planned",conn:["cy-found","python","netbasics"],summary:"Write a port scanner and a log parser from scratch: sockets, loops, file I/O."},
-  {id:"p21",domain:"cyber",label:"Wireshark fluency",status:"planned",conn:["cy-net","wireshark"],summary:"Dissect a DNS lookup, a TCP handshake, and an HTTPS session; see what encryption hides."},
-  {id:"p22",domain:"cyber",label:"Home Wi-Fi survey",status:"planned",conn:["cy-net","wifi"],summary:"Use a Wi-Fi adapter in monitor mode to map the wireless networks around my house."},
-  {id:"p23",domain:"cyber",label:"Nmap your network",status:"planned",conn:["cy-net","nmap"],summary:"Find and identify every device on my home network, including the ones I forgot about."},
-  {id:"p24",domain:"cyber",label:"Router hardening",status:"planned",conn:["cy-net","seg","wifi"],summary:"Separate smart-home devices, fix weak settings, and document the router before and after."},
-  {id:"p25",domain:"cyber",label:"Neighborhood Wi-Fi map",status:"planned",conn:["cy-net","wifi","data"],summary:"Log Wi-Fi access-point beacons with GPS while driving around my area, then map them. Listening only."},
-  {id:"p31",domain:"cyber",label:"First signals",status:"planned",conn:["cy-radio","sdr"],summary:"Install the SDR toolchain, tune FM, then decode something digital."},
-  {id:"p32",domain:"cyber",label:"ADS-B tracker",status:"planned",conn:["cy-radio","sdr","python","data"],summary:"A Raspberry Pi station that logs the aircraft passing over my part of Tampa."},
-  {id:"p33",domain:"cyber",label:"AIS ship tracker",status:"planned",conn:["cy-radio","sdr","data"],summary:"Same station, now logging Port of Tampa cruise and cargo traffic over time."},
-  {id:"p34",domain:"cyber",label:"Signals analysis",status:"planned",conn:["cy-radio","data","python"],summary:"Analyze weeks of my own ADS-B and AIS logs in Python to find patterns."},
-  {id:"p41",domain:"cyber",label:"Pi-hole, properly",status:"planned",conn:["cy-def","dns","logging"],summary:"Set up Pi-hole on a Raspberry Pi to filter DNS for my home network, then read its query logs to learn what normal traffic looks like."},
-  {id:"p42",domain:"cyber",label:"Segmentation",status:"planned",conn:["cy-def","seg"],summary:"Put IoT and lab gear on separate networks and document the trust boundaries."},
-  {id:"p43",domain:"cyber",label:"Central logging",status:"planned",conn:["cy-def","logging"],summary:"Stand up a log collector on a Pi; pull in router, Pi-hole, and host logs."},
-  {id:"p44",domain:"cyber",label:"Detection rules",status:"planned",conn:["cy-def","detect","logging"],summary:"Write alerts for a new device, suspicious DNS, or an internal port scan, then tune them to cut false alarms."},
-  {id:"p51",domain:"cyber",label:"Phishing triage",status:"planned",conn:["cy-blue","ir","mitre"],summary:"Work through a simulated phishing email: check SPF, DKIM, and DMARC, escalate it, and write up the response."},
-  {id:"p52",domain:"cyber",label:"Log investigation",status:"planned",conn:["cy-blue","logging","mitre"],summary:"Reconstruct a brute-force success from auth logs; trace an admin account through Windows events."},
-  {id:"p53",domain:"cyber",label:"Network forensics",status:"planned",conn:["cy-blue","wireshark","detect"],summary:"Use packet analysis to find a workstation that checks in with an outside server every 60 seconds."},
-  {id:"p54",domain:"cyber",label:"Incident response",status:"planned",conn:["cy-blue","ir"],summary:"Practice containment, evidence handling, and the updates leadership needs during an incident."},
-  {id:"p55",domain:"cyber",label:"Threat-intel brief",status:"planned",conn:["cy-blue","intel","mitre"],summary:"Connect indicators to a fictional threat group and write a brief for a decision-maker."},
-  {id:"p61",domain:"cyber",label:"Wi-Fi frame weakness",status:"planned",conn:["cy-off","attack","wifi"],summary:"Demonstrate unauthenticated management frames on your own router; explain the WPA3 fix."},
-  {id:"p62",domain:"cyber",label:"Evil-twin concept",status:"planned",conn:["cy-off","attack","wifi"],summary:"Show how evil-twin phishing works on owned gear, and how to detect and resist it."},
-  {id:"p63",domain:"cyber",label:"Vulnerable web app",status:"planned",conn:["cy-off","attack","detect"],summary:"Run a deliberately vulnerable lab app; see flaws in logs, then detect and patch."},
-  {id:"p64",domain:"cyber",label:"USB HID concept",status:"planned",conn:["cy-off","attack"],summary:"Demonstrate how a device can pose as a keyboard, and the controls that stop it."},
-  {id:"p65",domain:"cyber",label:"Purple-team loop",status:"planned",conn:["cy-off","purple","detect"],summary:"Attack a vulnerable app, catch it with my own detection rule, patch it, and confirm the fix holds."},
-  {id:"cap1",domain:"cyber",label:"★ Tampa Signals",status:"planned",conn:["cy-radio","sdr","data","python"],summary:"CAPSTONE. A permanent ADS-B + AIS station with a month of data and a written analysis."},
-  {id:"cap2",domain:"cyber",label:"★ Home SOC",status:"planned",conn:["cy-blue","logging","detect","ir"],summary:"CAPSTONE. My whole home network instrumented, with a written investigation of something my rules caught."},
-  {id:"cap3",domain:"cyber",label:"★ Purple range",status:"planned",conn:["cy-off","purple","attack","detect"],summary:"CAPSTONE. An isolated range: attack a VM, detect with your own rules, patch, prove the fix."},
-  {id:"realestate",domain:"code",label:"Real-estate platform",status:"done",started:"2026-06",completed:"2026-09",modal:"real-estate",conn:["co-apps","js"],summary:"Two live sites (goldpalmhomes.com, tampabayrentals.com) built by directing AI tools: live MLS data, accounts, Stripe payments, a database security model, and SEO. Built to work the way we do, instead of a patchwork of SaaS tools.",featured:true,blurb:"Two live real-estate websites I designed and shipped by directing AI coding tools: live MLS listings, accounts and payments, a database security model, and search visibility. Built because no off-the-shelf software worked the way we run the business."},
-  {id:"portfoliosite",domain:"code",label:"This portfolio site",status:"done",started:"2026-12-20",completed:"2026-12-20",modal:"portfolio-site",modalLabel:"Read write-up →",featured:true,conn:["co-apps","js","dns"],summary:"A single-page site I built with AI tools and launched myself on GitHub Pages, with my own domain, DNS, and HTTPS.",blurb:"How I built and launched this site: a data-driven single page, GitHub Pages hosting, my own domain and DNS records, HTTPS, and the small security decisions along the way. Built with AI tools, with every step explained before I made it."},
-  {id:"swgame",domain:"code",label:"StopWatch game",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A small game written in C++ for the M5Stack StopWatch."},
-  {id:"focuspet",domain:"code",label:"Focus Pet",status:"planned",conn:["co-embed","co-games","cpp"],summary:"A focus-timer virtual pet programmed onto the M5Stack StopWatch."},
-  {id:"craftingtable",domain:"el",label:"Crafting table kit",status:"planned",conn:["el-build","solder"],summary:"An electronics kit I'm building with my kids, assembling and wiring the components."},
-  {id:"arduinostart",domain:"el",label:"Arduino starters",status:"planned",conn:["el-arduino","breadboard","circuits","cpp"],summary:"A set of Arduino projects covering breadboarding, circuits, and sensors, programmed in C++."},
-  {id:"sdrstation",domain:"el",label:"SDR receiver build",status:"planned",conn:["el-build","sdr"],summary:"Assembling the receiver hardware (antenna, USB radio, and Raspberry Pi) that feeds the signals projects."},
-  {id:"hexapod",domain:"el",label:"Hexapod robot",status:"planned",conn:["el-robotics","elsensors","cpp"],summary:"Assembling a six-legged robot kit, wiring its servos and sensors, and programming how it moves."}];
-const CERTS=[
-  {id:"netplus",domain:"cyber",label:"CompTIA Network+",status:"planned",conn:["cy-net","netbasics"],summary:"Validates the networking basics behind the early lab phases."},
-  {id:"secplus",domain:"cyber",label:"CompTIA Security+",status:"planned",conn:["cy-blue","cy-def","detect"],summary:"The baseline security certification most entry-level roles look for."},
-  {id:"pnpt",domain:"cyber",label:"PNPT",status:"planned",conn:["cy-off","purple"],summary:"A hands-on penetration-testing certification and a longer-term goal."}];
-const JOBS=[
-  {id:"exp1",domain:"cyber",label:"First security role",status:"planned",conn:["cy-blue","detect"],summary:"The next step: a first role in security."}];
+  {id:"realestate",type:"casestudy",topics:["ai","cyber"],label:"Real-estate platform",status:"done",started:"2026-06",completed:"2026-09",modal:"real-estate",featured:true,
+   skills:["aidev","scoping","testing","secreview","accessctl","licensing"],
+   summary:"Two live sites (goldpalmhomes.com, tampabayrentals.com) built by directing AI coding agents: live MLS data, accounts, Stripe payments, a database security model, and SEO.",
+   blurb:"Two live real-estate websites I designed and shipped by directing AI coding agents: live MLS listings, accounts and payments, a database security model, and search visibility. Built because no off-the-shelf software worked the way we run the business."},
+  {id:"portfoliosite",type:"project",topics:["ai","cyber"],label:"This portfolio site",status:"done",started:"2026-12-20",completed:"2026-12-20",modal:"portfolio-site",modalLabel:"Read write-up →",
+   skills:["aidev","dns","hosting","debugging"],
+   summary:"A single-page site built with AI tools and launched on GitHub Pages, with my own domain, DNS records, and HTTPS.",
+   blurb:"How I built and launched this site: GitHub Pages hosting, my own domain and DNS records, HTTPS, and the small security decisions along the way. Built with AI tools, with every step explained before I made it."},
+  {id:"labsetup",type:"project",topics:["cyber"],label:"Kali Linux home lab",status:"done",started:"2026-12-07",completed:"2026-12-08",modal:"lab-setup",modalLabel:"Read write-up →",
+   skills:["linux","virt"],
+   summary:"A Kali Linux virtual machine on a repurposed Linux Mint laptop, built with KVM and virt-manager, with a clean snapshot to roll back to."},
+  {id:"thm-presec",type:"training",topics:["cyber"],label:"TryHackMe Pre Security path",status:"progress",started:"2026-12-15",
+   skills:["networking","linux"],
+   summary:"TryHackMe's beginner path covering networking basics, how the web works, and Linux and Windows fundamentals."},
+  {id:"aoc2026",type:"training",topics:["cyber"],label:"TryHackMe Advent of Cyber 2026",status:"progress",started:"2026-12",
+   skills:["osint","phishing"],
+   summary:"TryHackMe's December event: a daily beginner security challenge, with topics like OSINT and phishing."}
+];
 
 /* ============================================================
-   RENDER + cross-linking
+   RENDER
    ============================================================ */
-const TYPE={
-  project:{label:"Project",c:"#FF9C5B",t:"#FF9C5B"},
-  capstone:{label:"Capstone",c:"#FF9C5B",t:"#FFB07C"},
-  cert:{label:"Certification",c:"#8C2F28",t:"#CF6A54"},
-  job:{label:"Experience",c:"#D95B43",t:"#E07A63"}};
-const statusLabel={planned:"Planned",progress:"In progress",done:"Complete"};
-const skillMap={}; [...SKILLS,...LANGS].forEach(s=>skillMap[s.id]=s.label);
-const areaMap={}; AREAS.forEach(a=>areaMap[a.id]=a.label);
-
-function allItems(dom){
-  const out=[];
-  PROJECTS.filter(p=>p.domain===dom).forEach(p=>out.push({...p,t:String(p.label).startsWith("★")?"capstone":"project"}));
-  CERTS.filter(c=>c.domain===dom).forEach(c=>out.push({...c,t:"cert"}));
-  JOBS.filter(j=>j.domain===dom).forEach(j=>out.push({...j,t:"job"}));
-  const rank={done:0,progress:1,planned:2};
-  return out.sort((a,b)=>{
-    const da=sortDate(a), db=sortDate(b);
-    if(da&&db&&da!==db) return sortOrder==="newest" ? (da<db?1:-1) : (da<db?-1:1);
-    if(da&&!db) return -1;
-    if(db&&!da) return 1;
-    return rank[a.status]-rank[b.status];
-  });
-}
-const connSkills=it=>(it.conn||[]).filter(id=>skillMap[id]);
-const connArea=it=>(it.conn||[]).map(id=>areaMap[id]).find(Boolean);
-
-let status="all", activeSkill=null, sortOrder="newest";
-const sortDate=it=>it.completed||it.started||"";
+const statusLabel={progress:"In progress",done:"Complete"};
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function fmtDate(d){ const [y,m,day]=d.split("-").map(Number); return day?`${MONTHS[m-1]} ${day}, ${y}`:`${MONTHS[m-1]} ${y}`; }
 function dateLine(it){
-  const parts=[];
-  if(it.started) parts.push("Started "+fmtDate(it.started));
-  if(it.completed) parts.push("Completed "+fmtDate(it.completed));
-  return parts.length?`<div class="dates">${parts.join(" · ")}</div>`:"";
+  const p=[]; if(it.started) p.push("Started "+fmtDate(it.started)); if(it.completed) p.push("Completed "+fmtDate(it.completed));
+  return p.length?`<div class="dates">${p.join(" · ")}</div>`:"";
+}
+const sortDate=it=>it.completed||it.started||"";
+const primary=it=>TOPICS[(it.topics||[])[0]]||TOPICS.cyber;
+const topicLine=it=>`<div class="topics">${(it.topics||[]).map(t=>`<span style="color:${TOPICS[t].t}">${TOPICS[t].label}</span>`).join("")}</div>`;
+function button(it){
+  if(it.modal) return `<a class="gh cs-open" href="#${it.modal}" data-modal="${it.modal}">${it.modalLabel||"Read case study →"}</a>`;
+  if(it.github) return `<a class="gh" href="${it.github}" target="_blank">Write-up →</a>`;
+  return `<span class="soon">Write-up coming</span>`;
 }
 
+let topic=null, skill=null, sortOrder="newest";
+const SECTIONS=[{key:"projects",types:["casestudy","project","capstone"],empty:"No projects match these filters."},{key:"training",types:["training","cert"],empty:"No training or credentials match these filters."}];
+
 function card(it){
-  const m=TYPE[it.t], d=DOMAINS[it.domain], title=it.label.replace("★ ","");
-  const area=connArea(it);
-  const gh=it.modal?`<a class="gh cs-open" href="#${it.modal}" data-modal="${it.modal}">${it.modalLabel||"Read case study →"}</a>`
-    :it.github?`<a class="gh" href="${it.github}" target="_blank">GitHub</a>`:`<span class="soon">Write-up coming</span>`;
+  const c=primary(it);
+  const chips=(it.skills||[]).map(id=>`<span class="chip${id===skill?' on':''}" data-skill="${id}">${SKILLS[id]}</span>`).join("");
   const li=it.linkedin?`<a class="li" href="${it.linkedin}" target="_blank">LinkedIn</a>`:"";
-  const chips=connSkills(it).map(id=>`<span class="chip${id===activeSkill?' on':''}" data-skill="${id}">${skillMap[id]}</span>`).join("");
-  return `<article class="card" style="--c:${d.c};--ct:${d.t}">
-    <div class="meta"><span class="type">${m.label}</span><span class="pill ${it.status}">${statusLabel[it.status]}</span></div>
-    <h3>${title}</h3>${area?`<div class="area">${area}</div>`:""}${dateLine(it)}
+  return `<article class="card" style="--c:${c.c};--ct:${c.t}">
+    <div class="meta"><span class="type">${TYPES[it.type]}</span><span class="pill ${it.status}">${statusLabel[it.status]}</span></div>
+    <h3>${it.label}</h3>${topicLine(it)}${dateLine(it)}
     <p>${it.summary||""}</p>
     ${chips?`<div class="uses">${chips}</div>`:""}
-    <div class="links">${gh}${li}</div>
+    <div class="links">${button(it)}${li}</div>
   </article>`;
 }
 
+function render(){
+  const rank={progress:0,done:1};
+  SECTIONS.forEach(sec=>{
+    const all=PROJECTS.filter(i=>sec.types.includes(i.type));
+    let items=all.slice();
+    if(topic) items=items.filter(i=>(i.topics||[]).includes(topic));
+    if(skill) items=items.filter(i=>(i.skills||[]).includes(skill));
+    items.sort((a,b)=>{
+      const da=sortDate(a), db=sortDate(b);
+      if(da&&db&&da!==db) return sortOrder==="newest"?(da<db?1:-1):(da<db?-1:1);
+      if(da&&!db) return -1; if(db&&!da) return 1;
+      return rank[a.status]-rank[b.status];
+    });
+    document.getElementById("grid-"+sec.key).innerHTML=items.map(card).join("")||`<div class="empty">${sec.empty}</div>`;
+    document.getElementById("count-"+sec.key).textContent=`${items.length} of ${all.length}`;
+  });
+  document.querySelectorAll(".grid .chip[data-skill]").forEach(c=>c.onclick=()=>setSkill(c.dataset.skill));
+  document.getElementById("skillselect").value=skill||"all";
+}
+function setSkill(id){skill=(id===skill)?null:id;document.getElementById("filters").scrollIntoView({behavior:"smooth"});render();}
+const skillSel=document.getElementById("skillselect");
+const usedSkills=[...new Set(PROJECTS.flatMap(p=>p.skills||[]))].sort((a,b)=>SKILLS[a].localeCompare(SKILLS[b]));
+skillSel.innerHTML=`<option value="all">All skills</option>`+usedSkills.map(k=>`<option value="${k}">${SKILLS[k]}</option>`).join("");
+skillSel.onchange=e=>{skill=e.target.value==="all"?null:e.target.value;render();};
+
 function renderFeatured(){
   const el=document.getElementById("featured");
-  const items=[...PROJECTS,...CERTS,...JOBS].filter(i=>i.featured);
+  const items=PROJECTS.filter(i=>i.featured);
   if(!items.length){el.style.display="none";return;}
   el.innerHTML=`<div class="domain-head"><h2>Featured</h2></div><div class="fgrid">`+items.map(it=>{
-    const d=DOMAINS[it.domain], title=it.label.replace("★ ","");
-    const btn=it.modal?`<a class="gh" href="#${it.modal}" data-modal="${it.modal}">${it.modalLabel||"Read case study →"}</a>`
-      :it.github?`<a class="gh" href="${it.github}" target="_blank">See the write-up →</a>`:"";
-    return `<article class="fcard" style="--c:${d.c};--ct:${d.t}">
-      <div class="meta"><span class="type">${d.label}</span><span class="pill ${it.status}">${statusLabel[it.status]}</span></div>
-      <h3>${title}</h3><p>${it.blurb||it.summary||""}</p>
-      ${btn?`<div class="links">${btn}</div>`:""}</article>`;}).join("")+`</div>`;
+    const c=primary(it);
+    return `<article class="fcard" style="--c:${c.c};--ct:${c.t}">
+      <div class="meta"><span class="type">${TYPES[it.type]}</span><span class="pill ${it.status}">${statusLabel[it.status]}</span></div>
+      <h3>${it.label}</h3>${topicLine(it)}<p>${it.blurb||it.summary||""}</p>
+      <div class="links">${button(it)}</div></article>`;}).join("")+`</div>`;
 }
-renderFeatured();
 
-function render(){
-  const root=document.getElementById("sections");
-  let html="";
-  Object.keys(DOMAINS).forEach(dom=>{
-    let items=allItems(dom);
-    if(status!=="all") items=items.filter(i=>i.status===status);
-    if(activeSkill) items=items.filter(i=>(i.conn||[]).includes(activeSkill));
-    const total=allItems(dom).length;
-    if(activeSkill && !items.length) return;           // hide empty domains while cross-filtering
-    html+=`<section class="domain" style="--dc:${DOMAINS[dom].c}"><div class="domain-head"><h2>${DOMAINS[dom].label}</h2>`+
-      `<span class="count">${items.length} of ${total}</span></div>`;
-    if(items.length) html+=`<div class="grid">${items.map(card).join("")}</div>`;
-    else html+=`<div class="empty">Nothing ${statusLabel[status].toLowerCase()} here yet.</div>`;
-    if(!activeSkill && status==="all"){
-      const sk=[...SKILLS.filter(s=>s.domain===dom),...LANGS.filter(l=>l.domain===dom)];
-      if(sk.length) html+=`<div class="skills"><b>Skills &amp; tools:</b> `+
-        sk.map(s=>`<span class="chip" data-skill="${s.id}">${s.label}</span>`).join("")+`</div>`;
-    }
-    html+="</section>";
-  });
-  root.innerHTML=html||`<div class="empty">No matches.</div>`;
-  root.querySelectorAll(".chip[data-skill]").forEach(c=>c.onclick=()=>setSkill(c.dataset.skill));
-  const bn=document.getElementById("skillbanner");
-  if(activeSkill){bn.classList.add("show");
-    bn.innerHTML=`Showing everything that uses <b>${skillMap[activeSkill]}</b> <button id="clearskill">Clear</button>`;
-    document.getElementById("clearskill").onclick=()=>setSkill(null);}
-  else bn.classList.remove("show");
+/* filter controls */
+function pills(elId,opts,get,set){
+  const el=document.getElementById(elId);
+  opts.forEach(([k,lab,color])=>{const b=document.createElement("button");b.textContent=lab;
+    if(color) b.style.setProperty("--tc",color);
+    if(get()===k) b.classList.add("on");
+    b.onclick=()=>{set(get()===k&&elId==="topicpills"?null:k);[...el.children].forEach(c=>c.classList.toggle("on",c===b&&get()===k));render();};
+    el.appendChild(b);});
 }
-function setSkill(id){activeSkill=(id===activeSkill)?null:id;window.scrollTo({top:0,behavior:"smooth"});render();}
-
-const chips=[["all","All"],["progress","In progress"],["done","Complete"],["planned","Planned"]];
-const fbar=document.getElementById("statusfilters");
-chips.forEach(([k,lab])=>{const b=document.createElement("button");b.textContent=lab;if(k==="all")b.classList.add("on");
-  b.onclick=()=>{status=k;[...fbar.children].forEach(c=>c.classList.remove("on"));b.classList.add("on");render();};
-  fbar.appendChild(b);});
+pills("topicpills",Object.entries(TOPICS).map(([k,t])=>[k,t.label,t.c]),()=>topic,v=>topic=v);
 document.getElementById("sortorder").onchange=e=>{sortOrder=e.target.value;render();};
+
+renderFeatured();
 render();
 
 /* ============================================================
