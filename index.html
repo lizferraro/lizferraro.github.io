@@ -436,6 +436,7 @@ document.getElementById("yr").textContent=new Date().getFullYear();
      started / completed: "2026-12-15" (or "2026-06" for a month)
      skills: ids from SKILLS below (the bronze chips)
      modal:  id of a write-up on this page; github:"https://..." links out
+             (projects without either show "Write-up coming"; training and certs show nothing)
      featured:true also shows it in the Featured section
    ============================================================ */
 const TOPICS={
@@ -443,15 +444,16 @@ const TOPICS={
   ai:{label:"AI-assisted dev",c:"#6DB47C",t:"#95CBA0"}};
 const TYPES={casestudy:"Case study",project:"Project",training:"Training",cert:"Certification",capstone:"Capstone"};
 const SKILLS={
-  aidev:"AI-assisted development", scoping:"Requirements & scoping", testing:"Testing & QA",
+  aidev:"AI-assisted development", requirements:"Requirements gathering", testing:"Testing & QA",
   debugging:"Debugging", secreview:"Security review", accessctl:"Access control",
-  licensing:"Data licensing compliance", linux:"Linux", virt:"Virtualization", dns:"DNS",
+  compliance:"Compliance", uitesting:"UI testing", troubleshooting:"Troubleshooting",
+  api:"API integration", remediation:"Vulnerability remediation", monitoring:"Security monitoring", linux:"Linux", virt:"Virtualization", dns:"DNS",
   networking:"Networking", hosting:"Web hosting", osint:"OSINT", phishing:"Phishing analysis",
   frameworks:"Security frameworks"};
 
 const PROJECTS=[
   {id:"realestate",type:"casestudy",topics:["ai","cyber"],label:"Real-estate platform",status:"done",started:"2026-06",completed:"2026-09",modal:"real-estate",featured:true,
-   skills:["aidev","scoping","testing","secreview","accessctl","licensing"],
+   skills:["aidev","requirements","testing","uitesting","debugging","troubleshooting","api","secreview","remediation","accessctl","monitoring","compliance"],
    summary:"Two live sites (goldpalmhomes.com, tampabayrentals.com) built by directing AI coding agents: live MLS data, accounts, Stripe payments, a database security model, and SEO.",
    blurb:"Two live real-estate websites I designed and shipped by directing AI coding agents: live MLS listings, accounts and payments, a database security model, and search visibility. Built because no off-the-shelf software worked the way we run the business."},
   {id:"portfoliosite",type:"project",topics:["ai","cyber"],label:"This portfolio site",status:"done",started:"2026-12-20",completed:"2026-12-20",modal:"portfolio-site",modalLabel:"Read write-up →",
@@ -485,6 +487,7 @@ const topicLine=it=>`<div class="topics">${(it.topics||[]).map(t=>`<span style="
 function button(it){
   if(it.modal) return `<a class="gh cs-open" href="#${it.modal}" data-modal="${it.modal}">${it.modalLabel||"Read case study →"}</a>`;
   if(it.github) return `<a class="gh" href="${it.github}" target="_blank">Write-up →</a>`;
+  if(it.type==="training"||it.type==="cert") return ""; // no write-ups for training or credentials
   return `<span class="soon">Write-up coming</span>`;
 }
 
@@ -500,7 +503,7 @@ function card(it){
     <h3>${it.label}</h3>${topicLine(it)}${dateLine(it)}
     <p>${it.summary||""}</p>
     ${chips?`<div class="uses">${chips}</div>`:""}
-    <div class="links">${button(it)}${li}</div>
+    ${button(it)||li?`<div class="links">${button(it)}${li}</div>`:""}
   </article>`;
 }
 
