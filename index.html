@@ -201,7 +201,7 @@
   <div class="grid" id="grid-training"></div>
 </section>
 
-<footer>© <span id="yr"></span> Liz Ferraro · Tampa, FL · Self-built projects on owned gear.</footer>
+<footer>© <span id="yr"></span> Liz Ferraro · Tampa, FL · Projects on owned gear.</footer>
 
 </div>
 
@@ -220,7 +220,7 @@
         <li><strong>goldpalmhomes.com</strong> is a home-search site: live MLS listings, maps, saved searches, a comparison tool, an agent CRM, and a resources library.</li>
         <li><strong>tampabayrentals.com</strong> is a lead-generation site for the property-management side, live since August 2026.</li>
       </ul>
-      <p>We'd tried the usual route: a CRM here, a lead platform there, each one expensive and none of them working the way we actually run the business. Rather than keep stitching subscriptions together, I built the platform we'd always wanted, one system we own and control. Both run on the same modern stack: Next.js for the app, Supabase (Postgres) for the database and file storage, Vercel for hosting and scheduled jobs, Resend for email, Stripe for payments, and Mapbox for maps. Listings come straight from the MLS through a licensed data feed.</p>
+      <p>We'd tried the usual route: a CRM here, a lead platform there, each one expensive and none of them working the way we actually run the business. Rather than keep stitching subscriptions together, I built the platform we'd always wanted, one system we own and control. Both run on the same modern stack: Next.js for the app, Supabase (Postgres) for the database and file storage, Vercel for hosting and scheduled jobs, Resend for email, and Mapbox for maps. On the home-search site, listings come straight from the MLS through a licensed data feed.</p>
       <p>What makes this more than a website is the parts that are easy to get wrong: a licensed data integration that has to stay inside its contract, a security model for public and private data, a content pipeline that uses AI without sounding like it, and the search-engine work that decides whether any of it gets found. I owned each of those decisions. The AI wrote most of the code; I set the requirements, made the judgment calls, and verified the result.</p>
 
       <h2>Built by directing AI tools</h2>
@@ -242,11 +242,11 @@
       </ul>
       <p>I treated compliance as part of the design from the start, because the listings on the site depend on it.</p>
 
-      <h2>Accounts, sign-in, and payments</h2>
+      <h2>Accounts, sign-in, and billing</h2>
       <p>The home-search site has real user accounts, with different access for visitors, signed-in users, agents, and staff.</p>
       <ul>
         <li><strong>Sign-in and roles.</strong> Visitors can browse everything without an account. Signed-in users get saved searches, favorites, and showing requests. Agents get a separate role with CRM access. Staff and admin are their own roles again, each gated so a user only reaches what their role allows.</li>
-        <li><strong>Payments through Stripe.</strong> Agents pay a $50-a-month membership, with a one-time setup fee charged only on a first signup and never on a reactivation. That distinction (first-time versus returning) is handled by checking for an existing customer record, and the whole billing flow runs through Stripe's hosted checkout and signed webhooks, so card data never touches our servers.</li>
+        <li><strong>Agent billing, built but not launched.</strong> The code for a $50-a-month agent membership is in place, but it isn't turned on and hasn't taken a payment. It's designed to charge a one-time setup fee only on a first signup and never on a reactivation, by checking for an existing customer record. The billing flow uses Stripe's hosted checkout and signed webhooks, so card data would never touch our servers.</li>
         <li><strong>A one-way Google Calendar sync.</strong> Agents can connect their Google Calendar so CRM tasks appear on it, using Google's OAuth sign-in so we never see their password.</li>
         <li><strong>The lead pipeline is built to never lose a lead.</strong> On the rentals site, a lead is saved the moment it's submitted. Everything after that (the text to the owner, the confirmation email) is best-effort and wrapped so that if a notification fails, it's retried in the background and the visitor still sees a successful submission. A failed email never means a lost lead.</li>
       </ul>
@@ -259,9 +259,9 @@
         <li><strong>The database enforces its own access rules.</strong> Postgres row-level security plus explicit grants control who can read and write each table, so a bug in the app can't hand out data the database wouldn't. Listing data is public to read and writable only by trusted server code. Anonymous actions, like submitting a lead, go through narrow, locked-down database functions rather than a blanket write permission.</li>
         <li><strong>The automated jobs are authenticated and fail closed.</strong> Every scheduled job checks a shared secret, and if that secret is ever missing, the job denies the request instead of allowing it.</li>
         <li><strong>User input is escaped before it goes into an email.</strong> A contact form that drops raw text into an email is a common way to inject content into the owner's inbox, so every form escapes what visitors type.</li>
-        <li><strong>A bot-management layer sits in front</strong> to challenge scrapers and known AI crawlers while letting real search engines through.</li>
+        <li><strong>Rate limits block excessive requests</strong> to the listing pages and search before they reach the app. Bot detection runs alongside them and records suspected scrapers and AI crawlers without blocking them.</li>
       </ul>
-      <p><strong>The security review taught me the most.</strong> I ran a security review of the site and found an exposure I wasn't looking for: a storage permission, set months earlier, that let the public key list every file in a bucket. I closed it with a database migration, then verified the fix by measurement rather than assumption (confirming the listing endpoint returned nothing while real images still loaded and the server-side jobs still worked). Then I added a daily security-and-usage report that watches storage growth, data-feed spend, and unusual crawl volume, with alert thresholds set between the levels of normal traffic and a bulk job.</p>
+      <p><strong>The security review taught me the most.</strong> I ran a security review of the site to find and fix vulnerabilities, then verified the fixes by measurement rather than assumption, checking that each gap was closed and that the site still worked normally. Then I added a daily security-and-usage report that watches storage growth, data-feed spend, and unusual crawl volume, with alert thresholds set between the levels of normal traffic and a bulk job.</p>
       <p>Finding a problem, fixing it, confirming the fix, and adding monitoring so the next one shows up on its own is the part of this work I most want to keep doing.</p>
 
       <h2>Writing with AI without sounding like it</h2>
@@ -287,13 +287,13 @@
       <p>More people now get answers from AI assistants that read a page and summarize it. Plain, direct writing that states facts clearly, defines terms the first time they appear, and keeps the structure obvious helps a page rank in search and helps an AI assistant quote it accurately.</p>
 
       <h2>What this demonstrates</h2>
-      <p>Two live production sites, built and run by one person, with real traffic and real payments. The work covered:</p>
+      <p>Two live production sites, built and run by one person, with real traffic. The work covered:</p>
       <ul>
         <li><strong>A full-stack web application</strong> (Next.js and Postgres), built by directing AI coding agents rather than writing the code by hand.</li>
         <li><strong>Database security</strong>, row-level security and grants, built in rather than bolted on.</li>
         <li><strong>A licensed third-party API integration</strong> held to its contract, which is as much a compliance problem as a coding one.</li>
-        <li><strong>Payments and authentication</strong>, including hosted checkout and OAuth sign-in, so sensitive credentials stay off our servers.</li>
-        <li><strong>A security audit</strong> that found a real exposure, closed it, verified the fix, and left monitoring behind.</li>
+        <li><strong>Accounts and authentication</strong>, including role-based access and an OAuth connection to Google Calendar, plus a Stripe billing flow that's built but not yet launched.</li>
+        <li><strong>A security review</strong> to find and fix vulnerabilities, with the fixes verified and monitoring left behind.</li>
         <li><strong>Technical SEO and content strategy</strong>, measured against Census data and search behavior.</li>
         <li><strong>An AI content pipeline</strong> with a quality-control tool I built to catch the machine's tells.</li>
       </ul>
@@ -314,7 +314,7 @@
       <p class="cs-sub">How I built and launched this site, what each piece does, and what I learned setting it up.</p>
 
       <h2>Summary</h2>
-      <p>This site is my portfolio, one place to track the cybersecurity labs, software, and electronics projects I'm working on, with a write-up for each one as I finish it. I built it with AI tools and launched it myself on free hosting, connected to my own domain.</p>
+      <p>This site is my portfolio, one place to track the cybersecurity labs and AI-assisted software projects I'm working on, with a write-up for each one as I finish it. I built it with AI tools and launched it myself on free hosting, connected to my own domain.</p>
       <p>I worked with AI the way I'd work with an experienced colleague. It drafted code and walked me through each step, and I asked questions until I understood what a change did and why before I made it. I made the changes myself wherever I could, and every decision about what went on the site was mine.</p>
 
       <h2>What I built</h2>
@@ -454,8 +454,8 @@ const SKILLS={
 const PROJECTS=[
   {id:"realestate",type:"casestudy",topics:["ai","cyber"],label:"Real-estate platform",status:"done",started:"2026-06",completed:"2026-09",modal:"real-estate",featured:true,
    skills:["aidev","requirements","testing","uitesting","debugging","troubleshooting","api","secreview","remediation","accessctl","monitoring","compliance"],
-   summary:"Two live sites (goldpalmhomes.com, tampabayrentals.com) built by directing AI coding agents: live MLS data, accounts, Stripe payments, a database security model, and SEO.",
-   blurb:"Two live real-estate websites I designed and shipped by directing AI coding agents: live MLS listings, accounts and payments, a database security model, and search visibility. Built because no off-the-shelf software worked the way we run the business."},
+   summary:"Two live sites (goldpalmhomes.com, tampabayrentals.com) built by directing AI coding agents: live MLS data, user accounts, a database security model, and SEO.",
+   blurb:"Two live real-estate websites I designed and shipped by directing AI coding agents: live MLS listings, user accounts, a database security model, and search visibility. Built because no off-the-shelf software worked the way we run the business."},
   {id:"portfoliosite",type:"project",topics:["ai","cyber"],label:"This portfolio site",status:"done",started:"2026-12-20",completed:"2026-12-20",modal:"portfolio-site",modalLabel:"Read write-up →",
    skills:["aidev","dns","hosting","debugging"],
    summary:"A single-page site built with AI tools and launched on GitHub Pages, with my own domain, DNS records, and HTTPS.",
